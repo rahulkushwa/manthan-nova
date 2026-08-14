@@ -5,10 +5,16 @@ import {
   CalendarDays,
 } from "lucide-react";
 
+import {
+  useNavigate,
+} from "react-router-dom";
+
 export default function ProfileStats({
   profile,
   dashboard,
 }) {
+  const navigate = useNavigate();
+
   const stats = [
     {
       title: "My Notes",
@@ -18,13 +24,17 @@ export default function ProfileStats({
       subtitle: "Available",
       icon: BookOpen,
       color: "from-blue-500 to-indigo-600",
+      path: "/dashboard/notes",
     },
     {
       title: "Homework",
-      value: "—",
-      subtitle: "Coming Soon",
+      value: dashboard
+        ? dashboard.totalHomework
+        : "...",
+      subtitle: "Available",
       icon: ClipboardList,
       color: "from-amber-500 to-orange-500",
+      path: "/dashboard/homework",
     },
     {
       title: "Attendance",
@@ -53,7 +63,15 @@ export default function ProfileStats({
 
           <div
             key={item.title}
-            className="group overflow-hidden rounded-[28px] bg-white p-6 shadow-lg transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl"
+            onClick={() =>
+              item.path &&
+              navigate(item.path)
+            }
+            className={`group overflow-hidden rounded-[28px] bg-white p-6 shadow-lg transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl ${
+              item.path
+                ? "cursor-pointer"
+                : ""
+            }`}
           >
 
             <div

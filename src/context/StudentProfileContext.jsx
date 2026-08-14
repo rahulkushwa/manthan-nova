@@ -39,7 +39,10 @@ export function StudentProfileProvider({
             user.uid
           );
 
-        setProfile(data);
+        setProfile({
+          ...data,
+          email: user.email,
+        });
       } finally {
         setLoading(false);
       }
@@ -56,7 +59,10 @@ export function StudentProfileProvider({
         user.uid
       );
 
-    setProfile(data);
+    setProfile({
+      ...data,
+      email: user.email,
+    });
   }
 
   return (

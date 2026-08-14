@@ -1,19 +1,29 @@
 import { useEffect, useState } from "react";
+
 import {
   Download,
   FileText,
   CalendarDays,
 } from "lucide-react";
 
-import useAuth from "../../hooks/useAuth";
+import {
+  useStudentProfile,
+} from "../../context/StudentProfileContext";
 
-import { getHomework } from "../../services/studentHomeworkService";
+import {
+  getHomework,
+} from "../../services/studentHomeworkService";
 
 export default function Homework() {
-  const { profile } = useAuth();
 
-  const [homeworks, setHomeworks] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const { profile } =
+    useStudentProfile();
+
+  const [homeworks, setHomeworks] =
+    useState([]);
+
+  const [loading, setLoading] =
+    useState(true);
 
   useEffect(() => {
     if (!profile) return;

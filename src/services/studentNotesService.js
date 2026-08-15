@@ -11,9 +11,9 @@ import {
 
 import { db } from "../firebase/firestore";
 
-/* ---------------------- */
-/* ADMIN - ALL NOTES */
-/* ---------------------- */
+/* ================================
+   ADMIN - ALL NOTES
+================================ */
 
 export async function getAllNotes() {
   const q = query(
@@ -29,14 +29,18 @@ export async function getAllNotes() {
   }));
 }
 
-/* ---------------------- */
-/* STUDENT NOTES */
-/* ---------------------- */
+/* ================================
+   STUDENT NOTES
+================================ */
 
 export async function getNotes(studentClass) {
   const q = query(
     collection(db, "notes"),
-    where("class", "==", studentClass),
+    where(
+      "class",
+      "==",
+      String(studentClass)
+    ),
     orderBy("uploadedAt", "desc")
   );
 
@@ -48,10 +52,14 @@ export async function getNotes(studentClass) {
   }));
 }
 
-/* ---------------------- */
+/* ================================
+   SINGLE NOTE
+================================ */
 
 export async function getNote(id) {
-  const snapshot = await getDoc(doc(db, "notes", id));
+  const snapshot = await getDoc(
+    doc(db, "notes", id)
+  );
 
   if (!snapshot.exists()) {
     return null;
@@ -63,6 +71,13 @@ export async function getNote(id) {
   };
 }
 
+/* ================================
+   UPDATE NOTE
+================================ */
+
 export async function updateNote(id, data) {
-  await updateDoc(doc(db, "notes", id), data);
+  await updateDoc(
+    doc(db, "notes", id),
+    data
+  );
 }

@@ -60,6 +60,7 @@ import FeesDashboard from "../pages/admin/fees/Dashboard";
 import AddFee from "../pages/admin/fees/AddFee";
 import ManageFees from "../pages/admin/fees/ManageFees";
 import EditFee from "../pages/admin/fees/EditFee";
+import EditFeeStructure from "../pages/admin/fees/EditFeeStructure";
 import FeeHistory from "../pages/admin/fees/FeeHistory";
 import RecordPayment from "../pages/admin/fees/RecordPayment";
 import FeeReceipt from "../pages/admin/fees/FeeReceipt";
@@ -104,12 +105,14 @@ const router = createBrowserRouter(
 
       </Route>
 
+
       {/* ================= LOGIN ================= */}
 
       <Route
         path="/login"
         element={<Login />}
       />
+
 
       {/* ================= STUDENT ================= */}
 
@@ -159,6 +162,7 @@ const router = createBrowserRouter(
 
       </Route>
 
+
       {/* ================= ADMIN ================= */}
 
       <Route
@@ -174,6 +178,7 @@ const router = createBrowserRouter(
           index
           element={<AdminDashboard />}
         />
+
 
         {/* ================= NOTES ================= */}
 
@@ -192,6 +197,7 @@ const router = createBrowserRouter(
           element={<EditNote />}
         />
 
+
         {/* ================= HOMEWORK ================= */}
 
         <Route
@@ -208,6 +214,7 @@ const router = createBrowserRouter(
           path="edit-homework/:id"
           element={<EditHomework />}
         />
+
 
         {/* ================= STUDENTS ================= */}
 
@@ -226,13 +233,16 @@ const router = createBrowserRouter(
           element={<EditStudent />}
         />
 
+
         {/* ================= ANNOUNCEMENTS ================= */}
 
         <Route
           path="announcements"
           element={<Announcements />}
         />
-                {/* ================= FEES ================= */}
+
+
+        {/* ================= FEES ================= */}
 
         <Route
           path="fees"
@@ -249,6 +259,13 @@ const router = createBrowserRouter(
           element={<ManageFees />}
         />
 
+        {/* Edit Monthly Fee Structure */}
+      <Route
+  path="fees/edit-structure/:studentId"
+  element={<EditFeeStructure />}
+/>
+
+        {/* Legacy / Individual Fee Record Edit */}
         <Route
           path="fees/edit/:id"
           element={<EditFee />}

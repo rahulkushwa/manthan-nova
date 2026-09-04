@@ -2,155 +2,244 @@ import { useEffect, useMemo, useState } from "react";
 import {
   RefreshCw,
   Search,
+  GraduationCap,
 } from "lucide-react";
 
 import GlassPanel from "../../../components/ui/GlassPanel";
 import FeeTable from "../../../components/admin/fees/FeeTable";
 
 import {
-  deleteFee,
-  getFees,
+  getFeeStructures,
+  deactivateFeeStructure,
 } from "../../../services/feeService";
 
+const CLASSES = ["6", "7", "8", "9", "10"];
+
 export default function ManageFees() {
-  const [fees, setFees] = useState([]);
-  const [loading, setLoading] =
-    useState(true);
+  const [structures, setStructures] = useState([]);
+  const [selectedClass, setSelectedClass] = useState("");
+  const [search, setSearch] = useState("");
+  const [loading, setLoading] = useState(true);
 
-  const [search, setSearch] =
-    useState("");
-
-  async function loadFees() {
+  async function loadStructures() {
     try {
       setLoading(true);
 
-      const data = await getFees();
+      const data = await getFeeStructures();
 
-      setFees(data);
+      // Only active monthly fee structures
+      setStructures(
+        data.filter((item) => item.active !== false)
+      );
     } catch (err) {
       console.error(err);
-
-      alert("Unable to load fee records.");
+      alert("Unable to load monthly fee structures.");
     } finally {
       setLoading(false);
     }
   }
 
   useEffect(() => {
-    loadFees();
+    loadStructures();
   }, []);
 
-  async function handleDelete(id) {
-    const confirmDelete =
-      window.confirm(
-        "Delete this fee record?"
-      );
+  async function handleDeactivate(id) {
+    const confirmed = window.confirm(
+      "Disable the monthly fee structure for this student?"
+    );
 
-    if (!confirmDelete) return;
+    if (!confirmed) return;
 
     try {
-      await deleteFee(id);
+      await deactivateFeeStructure(id);
 
-      setFees((prev) =>
-        prev.filter(
-          (fee) => fee.id !== id
-        )
+      setStructures((prev) =>
+        prev.filter((item) => item.id !== id)
       );
     } catch (err) {
       console.error(err);
-
-      alert("Unable to delete.");
+      alert("Unable to disable fee structure.");
     }
   }
 
-  const filteredFees =
-    useMemo(() => {
-      const keyword = search
-        .toLowerCase()
-        .trim();
+  const filteredStructures = useMemo(() => {
+    if (!selectedClass) return [];
 
-      return fees.filter((fee) => {
-        return (
-          fee.studentName
-            ?.toLowerCase()
-            .includes(keyword) ||
-          fee.class
-            ?.toString()
-            .includes(keyword) ||
-          fee.month
-            ?.toLowerCase()
-            .includes(keyword) ||
-          fee.status
-            ?.toLowerCase()
-            .includes(keyword)
-        );
-      });
-    }, [fees, search]);
+    const keyword = search.toLowerCase().trim();
+
+    return structures.filter((item) => {
+      const matchesClass =
+        String(item.class) === String(selectedClass);
+
+      const matchesSearch =
+        !keyword ||
+        item.studentName?.toLowerCase().includes(keyword) ||
+        item.board?.toLowerCase().includes(keyword);
+
+      return matchesClass && matchesSearch;
+    });
+  }, [structures, selectedClass, search]);
 
   return (
     <div className="space-y-8">
 
+      {/* Header */}
       <GlassPanel>
-
-        <div className="flex flex-wrap items-center justify-between gap-6">
+        <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
 
           <div>
-
-            <h1 className="text-4xl font-black">
+            <h1 className="text-3xl font-black sm:text-4xl">
               Manage Fees
             </h1>
 
+            <p className="mt-2 text-sm text-slate-500 sm:text-base">
+              Manage active monthly fee structures for students.
+            </p>
+          </div>
+
+          <button
+            onClick={loadStructures}
+            className="flex w-full items-center justify-center gap-2 rounded-2xl bg-blue-600 px-6 py-3 font-semibold text-white transition hover:bg-blue-700 sm:w-auto"
+          >
+            <RefreshCw size={18} />
+            Refresh
+          </button>
+
+        </div>
+      </GlassPanel>
+
+
+      {/* Class Selection */}
+      <GlassPanel>
+
+        <div className="mb-5">
+          <div className="flex items-center gap-3">
+
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-100 text-blue-700">
+              <GraduationCap size={22} />
+            </div>
+
+            <div>
+              <h2 className="text-xl font-bold">
+                Select Class
+              </h2>
+
+              <p className="text-sm text-slate-500">
+                Select a class to view students with active monthly fees.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
+
+          {CLASSES.map((className) => (
+
+            <button
+              key={className}
+              type="button"
+              onClick={() => {
+                setSelectedClass(className);
+                setSearch("");
+              }}
+              className={`rounded-2xl border px-5 py-4 font-bold transition ${
+                selectedClass === className
+                  ? "border-blue-600 bg-blue-600 text-white shadow-lg"
+                  : "border-slate-200 bg-slate-50 text-slate-700 hover:border-blue-300 hover:bg-blue-50"
+              }`}
+            >
+              Class {className}
+            </button>
+
+          ))}
+
+        </div>
+
+      </GlassPanel>
+
+
+      {/* Don't show students before class selection */}
+      {!selectedClass && (
+
+        <GlassPanel>
+
+          <div className="py-16 text-center">
+
+            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-100 text-blue-600">
+              <GraduationCap size={30} />
+            </div>
+
+            <h2 className="mt-5 text-xl font-bold">
+              Select a Class
+            </h2>
+
             <p className="mt-2 text-slate-500">
-              Search, update and manage
-              student fee records.
+              Choose a class above to view students with active monthly fees.
             </p>
 
           </div>
 
-          <button
-            onClick={loadFees}
-            className="flex items-center gap-2 rounded-2xl bg-blue-600 px-6 py-3 font-semibold text-white transition hover:bg-blue-700"
-          >
+        </GlassPanel>
 
-            <RefreshCw size={18} />
+      )}
 
-            Refresh
 
-          </button>
+      {/* Student List */}
+      {selectedClass && (
 
-        </div>
+        <>
+          <GlassPanel>
 
-      </GlassPanel>
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
 
-      <GlassPanel>
+              <div>
+                <h2 className="text-2xl font-bold">
+                  Class {selectedClass} Students
+                </h2>
 
-        <div className="relative">
+                <p className="mt-1 text-sm text-slate-500">
+                  {filteredStructures.length} active monthly fee{" "}
+                  {filteredStructures.length === 1
+                    ? "structure"
+                    : "structures"}
+                </p>
+              </div>
 
-          <Search
-            size={18}
-            className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
+              <div className="relative w-full sm:w-80">
+
+                <Search
+                  size={18}
+                  className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
+                />
+
+                <input
+                  value={search}
+                  onChange={(e) =>
+                    setSearch(e.target.value)
+                  }
+                  placeholder="Search student..."
+                  className="w-full rounded-2xl border border-slate-300 py-3 pl-12 pr-4 outline-none transition focus:border-blue-600"
+                />
+
+              </div>
+
+            </div>
+
+          </GlassPanel>
+
+
+          <FeeTable
+            fees={filteredStructures}
+            loading={loading}
+            onDelete={handleDeactivate}
+            isStructure
           />
 
-          <input
-            value={search}
-            onChange={(e) =>
-              setSearch(
-                e.target.value
-              )
-            }
-            placeholder="Search by student, class, month or status..."
-            className="w-full rounded-2xl border border-slate-300 py-3 pl-12 pr-4 outline-none transition focus:border-blue-600"
-          />
+        </>
 
-        </div>
-
-      </GlassPanel>
-
-      <FeeTable
-        fees={filteredFees}
-        loading={loading}
-        onDelete={handleDelete}
-      />
+      )}
 
     </div>
   );

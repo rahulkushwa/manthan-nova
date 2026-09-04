@@ -15,12 +15,12 @@ import {
 
 import {
   getFee,
+  getStudentOutstandingFees,
   recordPayment,
 } from "../../../services/feeService";
 
 export default function RecordPayment() {
   const { id } = useParams();
-    console.log("Fee ID:", id);
 
   const navigate = useNavigate();
 
@@ -33,6 +33,9 @@ export default function RecordPayment() {
   const [fee, setFee] =
     useState(null);
 
+  const [outstandingFees, setOutstandingFees] =
+    useState([]);
+
   const [payment, setPayment] =
     useState({
       amount: "",
@@ -40,63 +43,168 @@ export default function RecordPayment() {
       remarks: "",
     });
 
+  /*
+  =========================================
+  LOAD
+  =========================================
+  */
+
   useEffect(() => {
-    async function loadFee() {
+    async function loadData() {
       try {
-       console.log("Loading fee:", id);
+        setLoading(true);
 
-        const data = await getFee(id);
+        const selectedFee =
+          await getFee(id);
 
-        console.log("Fee Data:", data);
+        if (!selectedFee) {
+          alert(
+            "Fee record not found."
+          );
 
-        if (!data) {
-          alert("Fee record not found.");
-
-          navigate("/admin/fees/manage");
+          navigate(
+            "/admin/fees/manage"
+          );
 
           return;
         }
 
-        setFee(data);
-      }
-      catch (err) {
-        console.error("RecordPayment Error:", err);
-        alert("Unable to load fee.");
-      } 
-      finally {
+        setFee(
+          selectedFee
+        );
+
+        const outstanding =
+          await getStudentOutstandingFees(
+            selectedFee.studentId
+          );
+
+        setOutstandingFees(
+          outstanding
+        );
+      } catch (err) {
+        console.error(
+          "RecordPayment Error:",
+          err
+        );
+
+        alert(
+          "Unable to load fee details."
+        );
+      } finally {
         setLoading(false);
       }
     }
 
-    loadFee();
-  }, [id, navigate]);
+    loadData();
+  }, [
+    id,
+    navigate,
+  ]);
 
-  const remainingAfterPayment =
-    useMemo(() => {
-      if (!fee) return 0;
-
-      return (
-        Number(fee.dueAmount) -
-        Number(payment.amount || 0)
-      );
-    }, [fee, payment.amount]);
+  /*
+  =========================================
+  PAYMENT CHANGE
+  =========================================
+  */
 
   function handleChange(e) {
-    const { name, value } = e.target;
+    const {
+      name,
+      value,
+    } = e.target;
 
-    setPayment((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
+    setPayment(
+      (prev) => ({
+        ...prev,
+        [name]: value,
+      })
+    );
   }
+
+  /*
+  =========================================
+  PREVIEW
+  =========================================
+  */
+
+  const paymentAmount =
+    Number(
+      payment.amount || 0
+    );
+
+  const totalOutstanding =
+    useMemo(() => {
+      return outstandingFees.reduce(
+        (sum, item) =>
+          sum +
+          Number(
+            item.dueAmount
+          ),
+        0
+      );
+    }, [
+      outstandingFees,
+    ]);
+
+  /*
+  Preview allocation.
+
+  This is only UI calculation.
+  Actual allocation happens safely
+  inside feeService.
+  */
+
+  const previewAllocation =
+    useMemo(() => {
+      let remaining =
+        paymentAmount;
+
+      return outstandingFees
+        .map((item) => {
+          if (
+            remaining <= 0
+          ) {
+            return null;
+          }
+
+          const due =
+            Number(
+              item.dueAmount
+            );
+
+          const amount =
+            Math.min(
+              remaining,
+              due
+            );
+
+          remaining -=
+            amount;
+
+          return {
+            ...item,
+            payment:
+              amount,
+            remainingDue:
+              due - amount,
+          };
+        })
+        .filter(Boolean);
+    }, [
+      outstandingFees,
+      paymentAmount,
+    ]);
+
+  /*
+  =========================================
+  SUBMIT
+  =========================================
+  */
 
   async function handleSubmit(e) {
     e.preventDefault();
 
-    if (
-      !payment.amount ||
-      Number(payment.amount) <= 0
-    ) {
+    if (!paymentAmount) {
       alert(
         "Enter payment amount."
       );
@@ -105,11 +213,10 @@ export default function RecordPayment() {
     }
 
     if (
-      Number(payment.amount) >
-      Number(fee.dueAmount)
+      paymentAmount <= 0
     ) {
       alert(
-        "Payment exceeds due amount."
+        "Payment amount must be greater than zero."
       );
 
       return;
@@ -118,377 +225,375 @@ export default function RecordPayment() {
     try {
       setSaving(true);
 
-     await recordPayment(
-  fee.id,
-  payment
-);
+      const result =
+        await recordPayment(
+          id,
+          payment
+        );
 
-console.log("Payment saved");
+      console.log(
+        "Payment allocation:",
+        result
+      );
 
-console.log(
-  "Going to:",
-  `/admin/fees/receipt/${fee.id}`
-);
+      alert(
+        "Payment recorded successfully."
+      );
 
-alert("Payment recorded successfully.");
-
-navigate(
-  `/admin/fees/receipt/${fee.id}`,
-  { replace: true }
-);
-
-return;
+      navigate(
+        `/admin/fees/receipt/${id}`,
+        {
+          replace: true,
+        }
+      );
     } catch (err) {
       console.error(err);
 
       alert(
-        "Unable to record payment."
+        err.message ||
+          "Unable to record payment."
       );
     } finally {
       setSaving(false);
     }
   }
 
+  /*
+  =========================================
+  LOADING
+  =========================================
+  */
+
   if (loading) {
     return (
       <GlassPanel>
-
         <div className="py-20 text-center text-slate-500">
-
           Loading fee details...
-
         </div>
-
       </GlassPanel>
     );
   }
 
+  /*
+  =========================================
+  UI
+  =========================================
+  */
+
   return (
-    <div className="space-y-5 sm:space-y-6 lg:space-y-8">
+    <div className="space-y-6 lg:space-y-8">
 
       {/* Header */}
 
       <GlassPanel>
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
 
-  <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h1 className="text-3xl font-black sm:text-4xl">
+              Receive Payment
+            </h1>
 
-    <div>
+            <p className="mt-2 text-sm text-slate-500 sm:text-base">
+              Record a payment for this student's outstanding fees.
+            </p>
+          </div>
 
-      <h1 className="text-3xl font-black sm:text-4xl">
+          <div className="flex w-full items-center justify-center rounded-2xl bg-emerald-100 px-5 py-3 font-semibold text-emerald-700 sm:w-auto">
+            Payment
+          </div>
 
-          Record Payment
+        </div>
+      </GlassPanel>
 
-        </h1>
-
-        <p className="mt-2 text-sm text-slate-500 sm:text-base">
-
-  Add a new payment for this student's fee.
-
-</p>
-
-    </div>
-
-    <div className="flex w-full items-center justify-center rounded-2xl bg-emerald-100 px-5 py-3 font-semibold text-emerald-700 sm:w-auto">
-
-      Payment
-
-    </div>
-
-  </div>
-
-</GlassPanel>
-
-      {/* Student Details */}
+      {/* Student */}
 
       <GlassPanel>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
 
           <div>
-
             <p className="text-sm text-slate-500">
-
               Student
-
             </p>
 
             <h2 className="mt-2 text-2xl font-bold">
-
               {fee.studentName}
-
             </h2>
-
           </div>
 
           <div>
-
             <p className="text-sm text-slate-500">
-
               Class
-
             </p>
 
             <h2 className="mt-2 text-2xl font-bold">
-
               {fee.class}
-
             </h2>
-
           </div>
 
           <div>
-
             <p className="text-sm text-slate-500">
-
-              Month
-
+              Monthly Fee
             </p>
 
-            <h2 className="mt-2 text-xl font-bold">
-
-              {fee.month} {fee.year}
-
+            <h2 className="mt-2 text-2xl font-bold">
+              {outstandingFees[0]
+                ? formatCurrency(
+                    outstandingFees[0]
+                      .totalAmount
+                  )
+                : "-"}
             </h2>
-
-          </div>
-
-          <div>
-
-            <p className="text-sm text-slate-500">
-
-              Status
-
-            </p>
-
-            <h2 className="mt-2 text-xl font-bold">
-
-              {fee.status}
-
-            </h2>
-
           </div>
 
         </div>
 
       </GlassPanel>
 
-      {/* Summary */}
+      {/* Outstanding Months */}
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+      <GlassPanel>
 
-        <GlassPanel>
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
 
-          <p className="text-slate-500">
+          <div>
+            <h2 className="text-2xl font-black">
+              Outstanding Fees
+            </h2>
 
-            Total Fee
+            <p className="mt-1 text-sm text-slate-500">
+              Payments are applied to the oldest due month first.
+            </p>
+          </div>
 
-          </p>
+          <div className="rounded-2xl bg-red-50 px-5 py-3 text-center">
+            <p className="text-xs text-red-500">
+              Total Outstanding
+            </p>
 
-          <h2 className="mt-3 text-3xl font-black">
+            <p className="mt-1 text-xl font-black text-red-600">
+              {formatCurrency(
+                totalOutstanding
+              )}
+            </p>
+          </div>
 
-            {formatCurrency(
-              fee.totalAmount
-            )}
+        </div>
 
-          </h2>
+        <div className="mt-6 space-y-3">
 
-        </GlassPanel>
+          {outstandingFees.length === 0 ? (
+            <div className="rounded-2xl bg-emerald-50 p-6 text-center text-emerald-700">
+              All fees are paid.
+            </div>
+          ) : (
+            outstandingFees.map(
+              (item) => (
+                <div
+                  key={item.id}
+                  className="flex flex-col gap-4 rounded-2xl border border-slate-200 bg-slate-50 p-4 sm:flex-row sm:items-center sm:justify-between"
+                >
 
-        <GlassPanel>
+                  <div>
+                    <p className="font-bold">
+                      {item.month}{" "}
+                      {item.year}
+                    </p>
 
-          <p className="text-slate-500">
+                    <p className="mt-1 text-sm text-slate-500">
+                      Fee:{" "}
+                      {formatCurrency(
+                        item.totalAmount
+                      )}
+                    </p>
+                  </div>
 
-            Paid
+                  <div className="text-left sm:text-right">
+                    <p className="text-xs text-slate-500">
+                      Due
+                    </p>
 
-          </p>
+                    <p className="text-xl font-black text-red-600">
+                      {formatCurrency(
+                        item.dueAmount
+                      )}
+                    </p>
+                  </div>
 
-          <h2 className="mt-3 text-3xl font-black text-green-600">
+                </div>
+              )
+            )
+          )}
 
-            {formatCurrency(
-              fee.paidAmount
-            )}
+        </div>
 
-          </h2>
+      </GlassPanel>
 
-        </GlassPanel>
-
-        <GlassPanel>
-
-          <p className="text-slate-500">
-
-            Due
-
-          </p>
-
-          <h2 className="mt-3 text-3xl font-black text-red-600">
-
-            {formatCurrency(
-              fee.dueAmount
-            )}
-
-          </h2>
-
-        </GlassPanel>
-
-      </div>
+      {/* Payment Form */}
 
       <GlassPanel>
 
         <form
-          onSubmit={handleSubmit}
+          onSubmit={
+            handleSubmit
+          }
           className="space-y-6"
-        >          
-        <div>
+        >
 
+          {/* Amount */}
+
+          <div>
             <label className="mb-2 block font-medium">
-
               Payment Amount
-
             </label>
 
             <GlassInput
               type="number"
               name="amount"
-              value={payment.amount}
-              onChange={handleChange}
-              placeholder="Enter payment amount"
+              value={
+                payment.amount
+              }
+              onChange={
+                handleChange
+              }
+              placeholder="Enter amount"
+              min="1"
             />
 
+            <p className="mt-2 text-sm text-slate-500">
+              You can enter the monthly fee,
+              clear multiple months, or make a
+              partial payment.
+            </p>
           </div>
 
+          {/* Mode */}
+
           <div>
-
             <label className="mb-2 block font-medium">
-
               Payment Mode
-
             </label>
 
             <select
               name="paymentMode"
-              value={payment.paymentMode}
-              onChange={handleChange}
+              value={
+                payment.paymentMode
+              }
+              onChange={
+                handleChange
+              }
               className="w-full rounded-2xl border border-slate-300 bg-white px-4 py-3"
             >
-
-              {PAYMENT_MODES.map((mode) => (
-
-                <option
-                  key={mode}
-                  value={mode}
-                >
-
-                  {mode}
-
-                </option>
-
-              ))}
-
+              {PAYMENT_MODES.map(
+                (mode) => (
+                  <option
+                    key={mode}
+                    value={mode}
+                  >
+                    {mode}
+                  </option>
+                )
+              )}
             </select>
-
           </div>
 
+          {/* Remarks */}
+
           <div>
-
             <label className="mb-2 block font-medium">
-
               Remarks
-
             </label>
 
             <textarea
               rows={4}
               name="remarks"
-              value={payment.remarks}
-              onChange={handleChange}
+              value={
+                payment.remarks
+              }
+              onChange={
+                handleChange
+              }
               placeholder="Optional remarks..."
               className="w-full rounded-2xl border border-slate-300 bg-white px-4 py-3 outline-none transition focus:border-blue-600"
             />
-
           </div>
 
-          <div className="rounded-3xl border border-slate-200 bg-slate-50 p-6">
+          {/* Preview */}
+
+          <div className="rounded-3xl border border-blue-200 bg-blue-50 p-6">
 
             <h3 className="text-xl font-bold">
-
               Payment Preview
-
             </h3>
 
-            <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
+            {paymentAmount > 0 &&
+            previewAllocation.length >
+              0 ? (
+              <div className="mt-5 space-y-3">
 
-              <div>
+                {previewAllocation.map(
+                  (item) => (
+                    <div
+                      key={item.id}
+                      className="flex items-center justify-between rounded-2xl bg-white p-4"
+                    >
 
-                <p className="text-sm text-slate-500">
+                      <div>
+                        <p className="font-semibold">
+                          {item.month}{" "}
+                          {item.year}
+                        </p>
 
-                  Current Due
+                        <p className="text-sm text-slate-500">
+                          Due:{" "}
+                          {formatCurrency(
+                            item.dueAmount
+                          )}
+                        </p>
+                      </div>
 
-                </p>
+                      <div className="text-right">
+                        <p className="font-black text-green-600">
+                          -
+                          {formatCurrency(
+                            item.payment
+                          )}
+                        </p>
 
-                <h4 className="mt-2 text-2xl font-black text-red-600">
+                        <p className="text-xs text-slate-500">
+                          Remaining:{" "}
+                          {formatCurrency(
+                            item.remainingDue
+                          )}
+                        </p>
+                      </div>
 
-                  {formatCurrency(
-                    fee.dueAmount
-                  )}
-
-                </h4>
-
-              </div>
-
-              <div>
-
-                <p className="text-sm text-slate-500">
-
-                  Payment
-
-                </p>
-
-                <h4 className="mt-2 text-2xl font-black text-green-600">
-
-                  {formatCurrency(
-                    payment.amount || 0
-                  )}
-
-                </h4>
-
-              </div>
-
-              <div>
-
-                <p className="text-sm text-slate-500">
-
-                  Remaining Due
-
-                </p>
-
-                <h4 className="mt-2 text-2xl font-black text-blue-600">
-
-                  {formatCurrency(
-                    Math.max(
-                      remainingAfterPayment,
-                      0
-                    )
-                  )}
-
-                </h4>
+                    </div>
+                  )
+                )}
 
               </div>
-
-            </div>
+            ) : (
+              <p className="mt-4 text-slate-500">
+                Enter a payment amount to see the allocation.
+              </p>
+            )}
 
           </div>
 
-          <div className="pt-2">
+          {/* Submit */}
 
-  <Button
-    type="submit"
-    loading={saving}
-    className="w-full sm:w-auto"
-  >
-    Record Payment
-  </Button>
+          <div className="border-t border-slate-200 pt-6">
 
-</div>
+            <Button
+              type="submit"
+              loading={saving}
+              className="w-full sm:w-auto"
+            >
+              Receive Payment
+            </Button>
+
+          </div>
 
         </form>
 

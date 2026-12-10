@@ -13,6 +13,8 @@ import {
   formatCurrency,
 } from "../../../utils/feeUtils";
 
+import { sendPaymentConfirmation } from "../../../services/feeNotificationService";
+
 import {
   getFee,
   getStudentOutstandingFees,

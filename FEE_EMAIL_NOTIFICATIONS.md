@@ -26,6 +26,6 @@ The Firebase project must have billing enabled for scheduled Cloud Functions / C
 
 ## Operational notes
 - Existing student documents must contain a valid `parentEmail` field for fee emails to be delivered.
-- Existing fee records are used by the reminder job. Ensure the current month's fee record has been generated before the 1st for an upcoming reminder to be sent.
+- The daily job creates the current month's fee records from active fee structures before evaluating reminders.
 - Payment recording remains successful even if sending its confirmation email fails. Check Cloud Functions logs and `paymentEmailNotifications` to diagnose delivery failures.
 - Test with an internal parent email and a verified sender before enabling this for all families.

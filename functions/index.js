@@ -145,6 +145,56 @@ async function sendFeeReminder(fee, student, type) {
  * using Asia/Kolkata calendar dates. Each fee record receives at most one
  * successful email of each type. Failed sends can be retried on later runs.
  */
+async function ensureCurrentMonthFeeRecords(year, month) {
+  const structures = await db.collection("feeStructures").where("active", "==", true).get();
+  const monthIndex = MONTHS.indexOf(month);
+
+  for (const structureDoc of structures.docs) {
+    const structure = structureDoc.data();
+    const startMonthIndex = MONTHS.indexOf(structure.startMonth);
+    const startYear = Number(structure.startYear);
+    if (
+      !structure.studentId ||
+      startMonthIndex < 0 ||
+      !startYear ||
+      year < startYear ||
+      (year === startYear && monthIndex < startMonthIndex)
+    ) continue;
+
+    const existingFees = await db.collection("fees")
+      .where("studentId", "==", structure.studentId)
+      .get();
+    const alreadyExists = existingFees.docs.some((feeDoc) => {
+      const fee = feeDoc.data();
+      return fee.month === month && Number(fee.year) === year;
+    });
+    if (alreadyExists) continue;
+
+    const totalAmount = Number(structure.monthlyFee);
+    if (!Number.isFinite(totalAmount) || totalAmount <= 0) continue;
+
+    await db.collection("fees").add({
+      studentId: structure.studentId,
+      studentName: structure.studentName || "",
+      class: structure.class || "",
+      board: structure.board || "",
+      month,
+      year,
+      totalAmount,
+      paidAmount: 0,
+      dueAmount: totalAmount,
+      status: "Pending",
+      paymentMode: "",
+      paymentDate: null,
+      receiptNo: "",
+      remarks: "",
+      structureId: structureDoc.id,
+      createdAt: FieldValue.serverTimestamp(),
+      updatedAt: FieldValue.serverTimestamp(),
+    });
+  }
+}
+
 exports.sendFeeNotifications = onSchedule({
   schedule: "every day 09:00",
   timeZone: TIME_ZONE,
@@ -154,6 +204,7 @@ exports.sendFeeNotifications = onSchedule({
   const currentYear = Number(today.year);
   const currentMonth = Number(today.month) - 1;
   const day = Number(today.day);
+  await ensureCurrentMonthFeeRecords(currentYear, MONTHS[currentMonth]);
   const feesSnapshot = await db.collection("fees").get();
 
   for (const feeDoc of feesSnapshot.docs) {

@@ -13,6 +13,8 @@ import {
   formatCurrency,
 } from "../../../utils/feeUtils";
 
+import { sendPaymentConfirmation } from "../../../services/feeNotificationService";
+
 import {
   getFee,
   getStudentOutstandingFees,
@@ -236,8 +238,24 @@ export default function RecordPayment() {
         result
       );
 
+      let confirmationSent = false;
+      try {
+        const emailResult = await sendPaymentConfirmation({
+          transactionId: crypto.randomUUID(),
+          studentId: fee.studentId,
+          paymentAmount: result.allocatedAmount,
+          paymentMode: payment.paymentMode,
+          allocations: result.allocations,
+        });
+        confirmationSent = Boolean(emailResult?.sent);
+      } catch (emailError) {
+        console.error("Payment confirmation email error:", emailError);
+      }
+
       alert(
-        "Payment recorded successfully."
+        confirmationSent
+          ? "Payment recorded successfully. Confirmation email sent to the parent."
+          : "Payment recorded successfully, but the confirmation email could not be sent. Please check the email configuration."
       );
 
       navigate(

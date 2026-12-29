@@ -5,10 +5,7 @@ import {
   GraduationCap,
 } from "lucide-react";
 
-import {
-  FaFacebookF,
-  FaInstagram,
-} from "react-icons/fa";
+import { FaInstagram } from "react-icons/fa";
 
 import Container from "../ui/Container";
 import { siteConfig } from "../../data/siteConfig";
@@ -43,7 +40,8 @@ export default function Footer() {
             <div className="mt-8 flex gap-4">
 
            <a
-                href="https://www.instagram.com/manthanova?igsh=czVxb2FlZXRibzNp"
+                href={siteConfig.instagram}
+                aria-label="Manthan Nova on Instagram"
                 target="_blank"
                 rel="noopener noreferrer"
                  className="flex h-12 w-12 items-center justify-center rounded-xl bg-white/10 transition-all duration-300 hover:bg-gradient-to-r hover:from-pink-500 hover:via-purple-500 hover:to-orange-500"
@@ -51,12 +49,6 @@ export default function Footer() {
   <FaInstagram size={22} />
 </a>
 
-              <a
-                href="#"
-                className="flex h-12 w-12 items-center justify-center rounded-xl bg-white/10 transition-all duration-300 hover:bg-blue-600"
-              >
-                <FaFacebookF size={22} />
-              </a>
 
             </div>
 
@@ -85,7 +77,7 @@ export default function Footer() {
                 <Mail className="mt-1 text-amber-400" />
 
                 <span>
-                  novamanthan@gmail.com 
+                  {siteConfig.email}
                 </span>
 
               </div>

@@ -4,6 +4,7 @@ import {
   Monitor,
   ArrowRight,
 } from "lucide-react";
+import { Link } from "react-router-dom";
 import Container from "../ui/Container";
 import Reveal from "./Reveal";
 
@@ -92,10 +93,13 @@ export default function Courses() {
                       {course.description}
                     </p>
 
-                    <button className="mt-8 flex items-center gap-2 font-semibold text-blue-700 transition-all duration-300 group-hover:gap-4">
+                    <Link
+                      to="/courses"
+                      className="mt-8 flex items-center gap-2 font-semibold text-blue-700 transition-all duration-300 group-hover:gap-4"
+                    >
                       Learn More
                       <ArrowRight className="h-5 w-5" />
-                    </button>
+                    </Link>
 
                   </div>
 

@@ -2,6 +2,7 @@ import { ArrowRight, Phone, MessageCircle } from "lucide-react";
 import { motion } from "framer-motion";
 import Container from "../ui/Container";
 import Button from "../ui/Button";
+import { siteConfig } from "../../data/siteConfig";
 
 export default function CTA() {
   return (
@@ -58,7 +59,7 @@ export default function CTA() {
             </Button>
 
             <a
-              href="tel:+91XXXXXXXXXX"
+              href={`tel:+91${siteConfig.phone}`}
               className="flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-7 py-3 font-semibold text-white backdrop-blur transition hover:bg-white hover:text-slate-900"
             >
               <Phone size={18} />
@@ -66,7 +67,7 @@ export default function CTA() {
             </a>
 
             <a
-              href="https://wa.me/919064911725"
+              href={`https://wa.me/${siteConfig.whatsapp}`}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 rounded-xl border border-green-500/30 bg-green-500/15 px-7 py-3 font-semibold text-white backdrop-blur transition hover:bg-green-500"

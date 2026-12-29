@@ -4,13 +4,17 @@ export const siteConfig = {
 
   tagline: "Learn. Think. Achieve.",
 
-  location: "East College Para, Near Bal Krishna School",
+  location: "East College Para, Near Bal Krishna School, Raniganj, West Bengal",
 
   phone: "9064911725",
 
-  email: "",
+  email: "novamanthan@gmail.com",
 
   whatsapp: "919064911725",
+
+  instagram: "https://www.instagram.com/manthanova",
+
+  website: "https://manthan-nova.vercel.app",
 
   classes: "Classes VI–X",
 

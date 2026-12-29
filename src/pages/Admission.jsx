@@ -1,7 +1,5 @@
 import { useState } from "react";
 
-import Navbar from "../components/layout/Navbar";
-import Footer from "../components/layout/Footer";
 import Container from "../components/ui/Container";
 import toast from "react-hot-toast";
 
@@ -83,10 +81,7 @@ export default function Admission() {
   }
 
   return (
-    <>
-      <Navbar />
-
-      <section className="bg-slate-50 pb-24 pt-36">
+    <section className="bg-slate-50 pb-24 pt-36">
 
         <Container>
 
@@ -245,10 +240,6 @@ export default function Admission() {
 
         </Container>
 
-      </section>
-
-      <Footer />
-
-    </>
+    </section>
   );
 }

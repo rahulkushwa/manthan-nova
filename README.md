@@ -1,16 +1,58 @@
-# React + Vite
+# Manthan Nova
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Learn. Think. Achieve.**
 
-Currently, two official plugins are available:
+Website and student portal for Manthan Nova — focused Mathematics, Science
+and Computer coaching for Classes VI–X (CBSE, ICSE and WB Board) at East
+College Para, near Bal Krishna School, Raniganj, West Bengal.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Live site: https://manthan-nova.vercel.app
 
-## React Compiler
+## What's inside
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Public website** — Home, About, Courses, Testimonials, FAQ, Admission
+  (free demo class enquiry) and Contact pages.
+- **Student portal** — dashboard, notes, homework, announcements, profile
+  and fees.
+- **Admin portal** — student management, notes/homework uploads,
+  announcements and fee management with receipts.
 
-## Expanding the ESLint configuration
+## Tech stack
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- React 19 + Vite + React Router
+- Tailwind CSS 4, Framer Motion, Lucide icons
+- Firebase (Auth, Firestore, Storage) and Cloud Functions
+- EmailJS for sending student login credentials
+- Deployed on Vercel (`vercel.json` handles SPA routing)
+
+## Getting started
+
+```bash
+npm install
+cp .env.example .env   # then fill in your EmailJS values
+npm run dev
+```
+
+Other scripts:
+
+```bash
+npm run build     # production build into dist/
+npm run preview   # preview the production build
+npm run lint      # ESLint
+```
+
+## Environment variables
+
+See `.env.example`. The real `.env` file is git-ignored and must never be
+committed — set the same variables in Vercel's project settings for
+production.
+
+Firebase web configuration lives in `src/firebase/config.js`. Access control
+must be enforced with Firestore/Storage security rules, not by hiding these
+values.
+
+## Site content
+
+Phone, WhatsApp, email, location, subjects and boards are defined once in
+`src/data/siteConfig.js` — update them there and the navbar, footer, contact
+page and calls to action stay in sync.

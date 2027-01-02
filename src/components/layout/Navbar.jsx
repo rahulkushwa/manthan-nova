@@ -9,7 +9,7 @@ import { AnimatePresence, motion } from "framer-motion";
 
 import Container from "../ui/Container";
 import Button from "../ui/Button";
-import { siteConfig } from "../../data/siteConfig";
+import useSiteSettings from "../../hooks/useSiteSettings";
 
 const navLinks = [
   { name: "Home", path: "/" },
@@ -20,6 +20,7 @@ const navLinks = [
 ];
 
 export default function Navbar() {
+  const settings = useSiteSettings();
   const location = useLocation();
   const isHome = location.pathname === "/";
 
@@ -74,7 +75,7 @@ export default function Navbar() {
                   darkNavbar ? "text-blue-900" : "text-white"
                 }`}
               >
-                {siteConfig.name}
+                {settings.name}
               </h1>
 
               <p
@@ -82,7 +83,7 @@ export default function Navbar() {
                   darkNavbar ? "text-amber-600" : "text-amber-300"
                 }`}
               >
-                {siteConfig.tagline}
+                {settings.tagline}
               </p>
             </Link>
 

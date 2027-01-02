@@ -8,9 +8,11 @@ import {
 import { FaInstagram } from "react-icons/fa";
 
 import Container from "../ui/Container";
-import { siteConfig } from "../../data/siteConfig";
+import useSiteSettings from "../../hooks/useSiteSettings";
 
 export default function Footer() {
+  const settings = useSiteSettings();
+
   return (
     <footer className="relative overflow-hidden bg-[#08152E] text-white">
 
@@ -25,11 +27,11 @@ export default function Footer() {
           <div>
 
             <h2 className="text-4xl font-bold">
-              {siteConfig.name}
+              {settings.name}
             </h2>
 
             <p className="mt-3 text-amber-400">
-              {siteConfig.tagline}
+              {settings.tagline}
             </p>
 
             <p className="mt-8 max-w-md leading-8 text-blue-100">
@@ -40,7 +42,7 @@ export default function Footer() {
             <div className="mt-8 flex gap-4">
 
            <a
-                href={siteConfig.instagram}
+                href={settings.instagram}
                 aria-label="Manthan Nova on Instagram"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -68,7 +70,7 @@ export default function Footer() {
 
                 <Phone className="mt-1 text-amber-400" />
 
-                <span>{siteConfig.phone}</span>
+                <span>{settings.phone}</span>
 
               </div>
 
@@ -77,7 +79,7 @@ export default function Footer() {
                 <Mail className="mt-1 text-amber-400" />
 
                 <span>
-                  {siteConfig.email}
+                  {settings.email}
                 </span>
 
               </div>
@@ -87,7 +89,7 @@ export default function Footer() {
                 <MapPin className="mt-1 text-amber-400" />
 
                 <span>
-                  {siteConfig.location}
+                  {settings.location}
                 </span>
 
               </div>
@@ -106,7 +108,7 @@ export default function Footer() {
 
             <div className="mt-8 space-y-5">
 
-              {siteConfig.subjects.map((subject) => (
+              {settings.subjects.map((subject) => (
 
                 <div
                   key={subject}
@@ -132,7 +134,7 @@ export default function Footer() {
 
         <div className="mt-16 border-t border-white/10 pt-8 text-center text-blue-200">
 
-          © {new Date().getFullYear()} {siteConfig.name}. All Rights Reserved.
+          © {new Date().getFullYear()} {settings.name}. All Rights Reserved.
 
         </div>
 

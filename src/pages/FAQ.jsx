@@ -6,7 +6,7 @@ import PageHero from "../components/shared/PageHero";
 import CTA from "../components/home/CTA";
 import Container from "../components/ui/Container";
 import SectionTitle from "../components/ui/SectionTitle";
-import { siteConfig } from "../data/siteConfig";
+import useSiteSettings from "../hooks/useSiteSettings";
 
 const faqs = [
   {
@@ -62,6 +62,7 @@ const faqs = [
 ];
 
 export default function FAQ() {
+  const settings = useSiteSettings();
   const [openIndex, setOpenIndex] = useState(0);
 
   return (
@@ -134,14 +135,14 @@ export default function FAQ() {
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-4">
               <a
-                href={`tel:+91${siteConfig.phone}`}
+                href={`tel:+91${settings.phone}`}
                 className="inline-flex items-center gap-2 rounded-2xl border border-blue-200 bg-blue-50 px-7 py-3.5 font-semibold text-blue-700 transition hover:bg-blue-100"
               >
                 <Phone className="h-5 w-5" />
-                +91 {siteConfig.phone}
+                +91 {settings.phone}
               </a>
               <a
-                href={`https://wa.me/${siteConfig.whatsapp}`}
+                href={`https://wa.me/${settings.whatsapp}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-2xl bg-green-600 px-7 py-3.5 font-semibold text-white transition hover:bg-green-700"

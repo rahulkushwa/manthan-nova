@@ -53,6 +53,22 @@ values.
 
 ## Site content
 
-Phone, WhatsApp, email, location, subjects and boards are defined once in
-`src/data/siteConfig.js` — update them there and the navbar, footer, contact
-page and calls to action stay in sync.
+Institute name, tagline, phone, WhatsApp, email, location and Instagram can
+be edited from the admin **Settings** page; they are stored in Firestore at
+`settings/institute` and the navbar, footer, contact page and calls to
+action read them live. Defaults (used until settings are saved, and for
+subjects, boards and batch size) live in `src/data/siteConfig.js`.
+
+## Admin collections
+
+Beyond students, notes, homework, announcements and fees, the admin portal
+uses these Firestore collections — make sure your Firestore security rules
+allow the admin account to read/write them, students to read their own
+attendance, and (for the public footer/contact details) anyone to read
+`settings/institute`:
+
+- `teachers` — teacher directory (name, subject, classes, contact, status).
+- `attendance` — one document per student per day, id
+  `YYYY-MM-DD_<studentId>`, with `date`, `studentId`, `status`
+  (`present` / `absent` / `late`).
+- `settings` — the single `institute` document described above.

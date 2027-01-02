@@ -1,208 +1,240 @@
-import { useState } from "react";
-import {
-  User,
-  Phone,
-  School,
-  GraduationCap,
-  Calendar,
-  Mail,
-  BadgeCheck,
-} from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { IndianRupee } from "lucide-react";
+import toast from "react-hot-toast";
 
 import GlassPanel from "../../../components/ui/GlassPanel";
-
 import StudentSelector from "../../../components/admin/student/StudentSelector";
-import FeeForm from "../../../components/admin/fees/FeeForm";
+import { PAYMENT_MODES } from "../../../data/feeConstants";
+import {
+  ensureStudentCurrentFee,
+  getFeeStructureByStudentId,
+  getStudentOutstandingFees,
+  recordPayment,
+} from "../../../services/feeService";
+import { formatCurrency } from "../../../utils/feeUtils";
 
+/*
+ * Add Fee = collect a fee payment from a student/parent
+ * (Cash, UPI, Bank Transfer or Cheque). The payment is
+ * applied to the oldest pending month first.
+ */
 export default function AddFee() {
-  const [selectedStudent, setSelectedStudent] =
-    useState(null);
+  const navigate = useNavigate();
+  const [student, setStudent] = useState(null);
+  const [structure, setStructure] = useState(undefined);
+  const [outstanding, setOutstanding] = useState([]);
+  const [amount, setAmount] = useState("");
+  const [mode, setMode] = useState("Cash");
+  const [remarks, setRemarks] = useState("");
+  const [loadingStudent, setLoadingStudent] = useState(false);
+  const [saving, setSaving] = useState(false);
+
+  useEffect(() => {
+    async function load() {
+      if (!student) {
+        setStructure(undefined);
+        setOutstanding([]);
+        return;
+      }
+      try {
+        setLoadingStudent(true);
+        const studentId = student.uid || student.id;
+        const found = await getFeeStructureByStudentId(studentId);
+        setStructure(found);
+        if (found) {
+          await ensureStudentCurrentFee(studentId);
+          const dues = await getStudentOutstandingFees(studentId);
+          setOutstanding(dues);
+          const totalDue = dues.reduce(
+            (sum, fee) => sum + Number(fee.dueAmount || 0),
+            0
+          );
+          setAmount(totalDue > 0 ? String(totalDue) : String(found.monthlyFee));
+        } else {
+          setOutstanding([]);
+          setAmount("");
+        }
+      } catch (err) {
+        console.error(err);
+        toast.error("Unable to load this student's fees.");
+      } finally {
+        setLoadingStudent(false);
+      }
+    }
+    load();
+  }, [student]);
+
+  const totalDue = useMemo(
+    () =>
+      outstanding.reduce((sum, fee) => sum + Number(fee.dueAmount || 0), 0),
+    [outstanding]
+  );
+
+  async function handleCollect() {
+    if (!student || !structure) return;
+    const value = Number(amount);
+    if (!value || value <= 0) {
+      toast.error("Enter a valid amount.");
+      return;
+    }
+    try {
+      setSaving(true);
+      const studentId = student.uid || student.id;
+      // Anchor the payment on the oldest outstanding month
+      // (or the current month if everything is paid — advance).
+      await ensureStudentCurrentFee(studentId);
+      const dues = await getStudentOutstandingFees(studentId);
+      let anchor = dues[0];
+      if (!anchor) {
+        const { getStudentFees } = await import(
+          "../../../services/feeService"
+        );
+        const all = await getStudentFees(studentId);
+        anchor = all[all.length - 1];
+      }
+      if (!anchor) {
+        toast.error("No fee record found for this student.");
+        return;
+      }
+      const result = await recordPayment(anchor.id, {
+        amount: value,
+        paymentMode: mode,
+        remarks,
+      });
+      toast.success(
+        `Payment of ${formatCurrency(value)} recorded. Receipt ${result.receiptNo || ""}`
+      );
+      navigate(`/admin/fees/receipt/${anchor.id}`);
+    } catch (err) {
+      console.error(err);
+      toast.error(err.message || "Unable to record payment.");
+    } finally {
+      setSaving(false);
+    }
+  }
 
   return (
     <div className="space-y-5 sm:space-y-6 lg:space-y-8">
-
-      {/* Header */}
-
       <GlassPanel>
-
-        <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-
-          <div>
-
-            <h1 className="text-3xl font-black sm:text-4xl">
-              Add Student Fee
-            </h1>
-
-            <p className="mt-2 text-sm text-slate-500 sm:text-base">
-              Select a student and create a monthly fee record.
-            </p>
-
-          </div>
-
-          <div className="flex w-full items-center justify-center rounded-2xl bg-blue-100 px-5 py-3 font-semibold text-blue-700 sm:w-auto">
-
-            Fee Management
-
-          </div>
-
-        </div>
-
+        <h1 className="text-3xl font-black sm:text-4xl">Add Fee</h1>
+        <p className="mt-2 text-sm text-slate-500 sm:text-base">
+          Collect a fee payment from a student or parent — Cash, UPI, bank
+          transfer or cheque. It is adjusted against the oldest pending
+          month first.
+        </p>
       </GlassPanel>
 
-      {/* Student Selector */}
+      <GlassPanel>
+        <h2 className="mb-4 text-xl font-bold">1. Select Student</h2>
+        <StudentSelector value={student} onSelect={setStudent} />
+      </GlassPanel>
 
-      <StudentSelector
-        value={selectedStudent}
-        onSelect={setSelectedStudent}
-      />
-
-      {/* Student Details */}
-
-      {selectedStudent && (
-
+      {student && (
         <GlassPanel>
-
-          <div className="mb-6 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-
-            <div>
-
-              <h2 className="text-2xl font-bold sm:text-3xl">
-                Selected Student
-              </h2>
-
-              <p className="mt-2 text-sm text-slate-500 sm:text-base">
-                Verify the student details before creating the fee record.
+          <h2 className="mb-4 text-xl font-bold">2. Collect Payment</h2>
+          {loadingStudent ? (
+            <p className="text-slate-500">Loading fee details…</p>
+          ) : !structure ? (
+            <div className="rounded-2xl bg-amber-50 p-5 text-amber-800">
+              <p className="font-semibold">
+                No monthly fee is set for {student.name} yet.
               </p>
-
+              <p className="mt-1 text-sm">
+                Set it once in{" "}
+                <button
+                  type="button"
+                  onClick={() => navigate("/admin/fees/manage")}
+                  className="font-semibold text-blue-700 underline"
+                >
+                  Manage Fees
+                </button>{" "}
+                — it will apply for the whole year, then collect payments
+                here.
+              </p>
             </div>
-
-            <div className="flex w-full items-center justify-center rounded-2xl bg-green-100 px-5 py-3 font-semibold text-green-700 sm:w-auto">
-
-              ✓ Selected
-
-            </div>
-
-          </div>
-
-          <div className="grid gap-8 lg:grid-cols-[220px_1fr]">
-
-            {/* Photo */}
-
-            <div className="flex flex-col items-center">
-
-              <img
-                src={
-                  selectedStudent.photoURL ||
-                  "https://placehold.co/200x200?text=Student"
-                }
-                alt={selectedStudent.name}
-                className="h-36 w-36 rounded-3xl border-4 border-white object-cover shadow-xl sm:h-44 sm:w-44"
-              />
-
-              <h3 className="mt-4 text-center text-xl font-bold sm:text-2xl">
-
-                {selectedStudent.name}
-
-              </h3>
-
-            </div>
-
-            {/* Details */}
-
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-
-              <InfoCard
-                icon={<GraduationCap size={20} />}
-                label="Class"
-                value={selectedStudent.class}
-              />
-
-              <InfoCard
-                icon={<School size={20} />}
-                label="Board"
-                value={selectedStudent.board}
-              />
-
-              <InfoCard
-                icon={<Phone size={20} />}
-                label="Phone"
-                value={selectedStudent.phone}
-              />
-
-              <InfoCard
-                icon={<Mail size={20} />}
-                label="Email"
-                value={selectedStudent.email}
-              />
-
-              <InfoCard
-                icon={<Calendar size={20} />}
-                label="Admission Date"
-                value={selectedStudent.admissionDate}
-              />
-
-              <InfoCard
-                icon={<BadgeCheck size={20} />}
-                label="Status"
-                value={selectedStudent.status}
-              />
-
-              <div className="sm:col-span-2">
-
-                <InfoCard
-                  icon={<User size={20} />}
-                  label="School"
-                  value={selectedStudent.school}
-                />
-
+          ) : (
+            <div className="space-y-5">
+              <div className="grid gap-4 sm:grid-cols-3">
+                <div className="rounded-2xl bg-slate-50 p-4">
+                  <p className="text-sm text-slate-500">Monthly Fee</p>
+                  <p className="mt-1 text-xl font-bold">
+                    {formatCurrency(structure.monthlyFee)}
+                  </p>
+                </div>
+                <div className="rounded-2xl bg-slate-50 p-4">
+                  <p className="text-sm text-slate-500">Total Due</p>
+                  <p className="mt-1 text-xl font-bold text-red-600">
+                    {formatCurrency(totalDue)}
+                  </p>
+                </div>
+                <div className="rounded-2xl bg-slate-50 p-4">
+                  <p className="text-sm text-slate-500">Pending Months</p>
+                  <p className="mt-1 text-sm font-semibold">
+                    {outstanding.length
+                      ? outstanding
+                          .map((fee) => `${fee.month} ${fee.year}`)
+                          .join(", ")
+                      : "None — fully paid 🎉"}
+                  </p>
+                </div>
               </div>
 
+              <div className="grid gap-4 sm:grid-cols-2">
+                <label className="block">
+                  <span className="mb-2 block font-medium text-slate-700">
+                    Amount Received (₹)
+                  </span>
+                  <input
+                    type="number"
+                    min="1"
+                    value={amount}
+                    onChange={(e) => setAmount(e.target.value)}
+                    className="w-full rounded-2xl border border-slate-300 px-4 py-3.5 outline-none transition focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
+                    placeholder="e.g. 1500"
+                  />
+                </label>
+                <label className="block">
+                  <span className="mb-2 block font-medium text-slate-700">
+                    Payment Mode
+                  </span>
+                  <select
+                    value={mode}
+                    onChange={(e) => setMode(e.target.value)}
+                    className="w-full rounded-2xl border border-slate-300 bg-white px-4 py-3.5 outline-none transition focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
+                  >
+                    {PAYMENT_MODES.map((item) => (
+                      <option key={item}>{item}</option>
+                    ))}
+                  </select>
+                </label>
+                <label className="block sm:col-span-2">
+                  <span className="mb-2 block font-medium text-slate-700">
+                    Remarks (optional)
+                  </span>
+                  <input
+                    type="text"
+                    value={remarks}
+                    onChange={(e) => setRemarks(e.target.value)}
+                    className="w-full rounded-2xl border border-slate-300 px-4 py-3.5 outline-none transition focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
+                    placeholder="e.g. Paid by father via UPI"
+                  />
+                </label>
+              </div>
+
+              <button
+                type="button"
+                onClick={handleCollect}
+                disabled={saving}
+                className="flex w-full items-center justify-center gap-2 rounded-2xl bg-emerald-600 px-6 py-4 text-lg font-bold text-white transition hover:bg-emerald-700 disabled:opacity-60 sm:w-auto"
+              >
+                <IndianRupee size={20} />
+                {saving ? "Recording…" : "Collect Fee & Generate Receipt"}
+              </button>
             </div>
-
-          </div>
-
+          )}
         </GlassPanel>
-
       )}
-
-      {/* Fee Form */}
-
-      {selectedStudent && (
-        <FeeForm
-          student={selectedStudent}
-        />
-      )}
-
-    </div>
-  );
-}
-
-function InfoCard({
-  icon,
-  label,
-  value,
-}) {
-  return (
-    <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 transition hover:shadow-md sm:p-5">
-
-      <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-blue-100 text-blue-700">
-
-        {icon}
-
-      </div>
-
-      <p className="text-xs uppercase tracking-wide text-slate-500">
-
-        {label}
-
-      </p>
-
-      <h3 className="mt-2 break-words text-base font-bold sm:text-lg">
-
-        {value || "-"}
-
-      </h3>
-
     </div>
   );
 }

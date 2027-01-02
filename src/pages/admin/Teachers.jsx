@@ -222,19 +222,22 @@ export default function Teachers() {
 
           <div>
             <label htmlFor="teacher-subject" className="mb-2 block font-medium text-slate-700">
-              Subject
+              Subject(s)
             </label>
-            <select
+            <input
               id="teacher-subject"
               name="subject"
+              list="teacher-subject-options"
               value={form.subject}
               onChange={handleChange}
+              placeholder="e.g. Science, Mathematics"
               className={inputClassName}
-            >
+            />
+            <datalist id="teacher-subject-options">
               {SUBJECTS.map((subject) => (
-                <option key={subject}>{subject}</option>
+                <option key={subject} value={subject} />
               ))}
-            </select>
+            </datalist>
           </div>
 
           <div>

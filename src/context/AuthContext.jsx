@@ -5,49 +5,44 @@ import {
   useState,
 } from "react";
 
-import {
-  onAuthStateChanged,
-  signOut,
-} from "firebase/auth";
-
-import auth from "../firebase/auth";
-
-import { getUser } from "../services/userService";
-import { getStudentProfile } from "../services/profileService";
-
 const AuthContext = createContext();
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
-
-  const [profile, setProfile] =
-    useState(null);
-
-  const [loading, setLoading] =
-    useState(true);
+  const [profile, setProfile] = useState(null);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const unsubscribe =
-      onAuthStateChanged(
+    let unsubscribe;
+    let cancelled = false;
+
+    // Firebase is loaded on demand so public pages render
+    // immediately instead of waiting for the auth SDK.
+    (async () => {
+      const [{ onAuthStateChanged }, { default: auth }] =
+        await Promise.all([
+          import("firebase/auth"),
+          import("../firebase/auth"),
+        ]);
+      if (cancelled) return;
+
+      unsubscribe = onAuthStateChanged(
         auth,
         async (currentUser) => {
           try {
             setUser(currentUser);
 
             if (currentUser) {
-              const firestoreUser =
-                await getUser(currentUser.uid);
+              const [{ getUser }, { getStudentProfile }] =
+                await Promise.all([
+                  import("../services/userService"),
+                  import("../services/profileService"),
+                ]);
 
-              if (
-                firestoreUser?.role ===
-                "student"
-              ) {
-                const student =
-                  await getStudentProfile(
-                    currentUser.uid
-                  );
+              const firestoreUser = await getUser(currentUser.uid);
 
-                setProfile(student);
+              if (firestoreUser?.role === "student") {
+                setProfile(await getStudentProfile(currentUser.uid));
               } else {
                 setProfile(firestoreUser);
               }
@@ -61,44 +56,47 @@ export function AuthProvider({ children }) {
           }
         }
       );
+    })().catch((error) => {
+      console.error(error);
+      setLoading(false);
+    });
 
-    return unsubscribe;
+    return () => {
+      cancelled = true;
+      unsubscribe?.();
+    };
   }, []);
 
   async function refreshProfile() {
     if (!user) return;
 
-    const firestoreUser =
-      await getUser(user.uid);
+    const [{ getUser }, { getStudentProfile }] = await Promise.all([
+      import("../services/userService"),
+      import("../services/profileService"),
+    ]);
 
-    if (
-      firestoreUser?.role ===
-      "student"
-    ) {
-      const student =
-        await getStudentProfile(user.uid);
+    const firestoreUser = await getUser(user.uid);
 
-      setProfile(student);
+    if (firestoreUser?.role === "student") {
+      setProfile(await getStudentProfile(user.uid));
     } else {
       setProfile(firestoreUser);
     }
   }
 
   async function logout() {
+    const [{ signOut }, { default: auth }] = await Promise.all([
+      import("firebase/auth"),
+      import("../firebase/auth"),
+    ]);
     await signOut(auth);
   }
 
   return (
     <AuthContext.Provider
-      value={{
-        user,
-        profile,
-        loading,
-        logout,
-        refreshProfile,
-      }}
+      value={{ user, profile, loading, logout, refreshProfile }}
     >
-      {!loading && children}
+      {children}
     </AuthContext.Provider>
   );
 }

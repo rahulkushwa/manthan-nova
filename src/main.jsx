@@ -12,7 +12,6 @@ createRoot(document.getElementById("root")).render(
   <StrictMode>
     <AuthProvider>
       <App />
-      <AuthProvider>
 
   <Toaster
     position="top-right"
@@ -39,7 +38,6 @@ createRoot(document.getElementById("root")).render(
     }}
   />
 
-</AuthProvider>
     </AuthProvider>
   </StrictMode>
 );

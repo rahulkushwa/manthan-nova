@@ -1,4 +1,4 @@
-import heroImage from "../../assets/images/hero.png";
+import heroImage from "../../assets/images/heroImage";
 import Container from "../ui/Container";
 import Reveal from "./Reveal";
 

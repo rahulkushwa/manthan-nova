@@ -63,7 +63,7 @@ export default function UploadNotes() {
   }
 
   return (
-    <div className="p-8">
+    <div className="p-5 sm:p-8">
 
       <h1 className="mb-8 text-3xl font-bold">
         Upload Notes
@@ -71,7 +71,7 @@ export default function UploadNotes() {
 
       <form
         onSubmit={handleSubmit}
-        className="space-y-6 rounded-3xl bg-white p-8 shadow-lg"
+        className="space-y-6 rounded-3xl bg-white p-5 sm:p-8 shadow-lg"
       >
 
         <select

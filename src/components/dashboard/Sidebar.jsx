@@ -204,7 +204,7 @@ export default function Sidebar({
 
         {/* Navigation */}
 
-        <nav className="hide-scrollbar flex-1 space-y-2 overflow-y-auto px-4 py-5">
+        <nav className="hide-scrollbar flex-1 space-y-2 overflow-y-auto px-4 py-5 pb-24">
                      {links.map((item) => {
 
             const Icon = item.icon;

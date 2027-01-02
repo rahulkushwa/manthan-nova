@@ -163,14 +163,14 @@ export default function FeesDashboard() {
   ];
 
   return (
-    <div className="space-y-10">
-      <div className="relative overflow-hidden rounded-[36px] bg-gradient-to-br from-slate-900 via-slate-800 to-blue-900 p-10 text-white shadow-2xl">
+    <div className="space-y-6 sm:space-y-10">
+      <div className="relative overflow-hidden rounded-[36px] bg-gradient-to-br from-slate-900 via-slate-800 to-blue-900 p-6 sm:p-10 text-white shadow-2xl">
         <div className="absolute -right-16 -top-16 h-72 w-72 rounded-full bg-blue-500/20 blur-[120px]" />
         <div className="relative z-10">
           <p className="text-sm uppercase tracking-[0.3em] text-blue-200">
             Fees Management
           </p>
-          <h1 className="mt-4 text-5xl font-black">Manage Student Fees</h1>
+          <h1 className="mt-4 text-4xl sm:text-5xl font-black">Manage Student Fees</h1>
           <p className="mt-5 max-w-2xl text-lg leading-8 text-slate-200">
             Set a student's monthly fee once — it applies all year. Collect
             payments and track who has paid, from one place.
@@ -233,7 +233,7 @@ export default function FeesDashboard() {
 
       <div>
         <h2 className="mb-6 text-3xl font-bold">Pending Dues</h2>
-        <GlassPanel className="p-6">
+        <GlassPanel className="p-4 sm:p-6">
           {loading ? (
             <p className="text-slate-500">Loading…</p>
           ) : stats.defaulters.length === 0 ? (
@@ -252,7 +252,7 @@ export default function FeesDashboard() {
                     key={defaulter.studentId}
                     className="flex flex-wrap items-center gap-3 py-4"
                   >
-                    <div className="min-w-0 flex-1">
+                    <div className="min-w-0 basis-full sm:basis-auto sm:flex-1">
                       <p className="font-semibold">
                         {defaulter.studentName}{" "}
                         <span className="text-sm font-normal text-slate-500">

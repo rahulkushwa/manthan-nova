@@ -2,7 +2,7 @@ import { UserCircle2 } from "lucide-react";
 
 export default function RecentStudents({ students }) {
   return (
-    <div className="rounded-3xl bg-white p-8 shadow-lg">
+    <div className="rounded-3xl bg-white p-5 sm:p-8 shadow-lg">
       <h2 className="mb-6 text-2xl font-bold">
         Recent Students
       </h2>

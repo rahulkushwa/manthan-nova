@@ -93,7 +93,7 @@ export default function Attendance() {
   }
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-6 sm:space-y-10">
       <div>
         <h1 className="text-3xl font-black text-slate-900">My Attendance</h1>
         <p className="mt-2 text-slate-500">

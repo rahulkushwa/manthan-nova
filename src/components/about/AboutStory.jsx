@@ -71,7 +71,7 @@ export default function AboutStory() {
               Our Story
             </span>
 
-            <h2 className="mt-6 text-5xl font-extrabold leading-tight text-slate-900">
+            <h2 className="mt-6 text-4xl sm:text-5xl font-extrabold leading-tight text-slate-900">
               Inspiring Students To
               Learn With Confidence.
             </h2>

@@ -18,7 +18,7 @@ export default function Footer() {
 
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(37,99,235,.18),transparent_40%),radial-gradient(circle_at_bottom_left,rgba(245,180,0,.15),transparent_35%)]" />
 
-      <Container className="relative py-20">
+      <Container className="relative py-12 sm:py-20">
 
         <div className="grid gap-16 lg:grid-cols-[1.3fr_1fr_1fr]">
 

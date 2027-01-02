@@ -83,7 +83,7 @@ export default function FeeReceipt() {
 
       <GlassPanel>
 
-        <div className="py-24 text-center text-slate-500">
+        <div className="py-14 sm:py-24 text-center text-slate-500">
 
           Loading Receipt...
 

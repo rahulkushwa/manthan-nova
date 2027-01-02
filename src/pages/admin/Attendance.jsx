@@ -224,7 +224,7 @@ export default function Attendance() {
   }
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-6 sm:space-y-10">
       <GlassPanel className="overflow-hidden bg-gradient-to-r from-blue-700 via-indigo-700 to-slate-900 text-white">
         <div className="flex items-center gap-5">
           <div className="rounded-3xl bg-white/20 p-5">
@@ -295,7 +295,7 @@ export default function Attendance() {
           </div>
         </div>
 
-        <div className="mt-8 grid gap-4 sm:grid-cols-4">
+        <div className="mt-6 grid grid-cols-2 gap-3 sm:mt-8 sm:grid-cols-4 sm:gap-4">
           {[
             { label: "Present", value: counts.present, color: "text-emerald-600" },
             { label: "Absent", value: counts.absent, color: "text-red-600" },
@@ -317,15 +317,15 @@ export default function Attendance() {
         </div>
 
         {loading ? (
-          <p className="py-16 text-center font-semibold text-slate-500">
+          <p className="py-10 sm:py-16 text-center font-semibold text-slate-500">
             Loading students...
           </p>
         ) : loadError ? (
-          <p className="py-16 text-center font-semibold text-red-600">
+          <p className="py-10 sm:py-16 text-center font-semibold text-red-600">
             {loadError}
           </p>
         ) : visibleStudents.length === 0 ? (
-          <div className="py-16 text-center">
+          <div className="py-10 sm:py-16 text-center">
             <ClipboardList size={56} className="mx-auto text-slate-300" />
             <h2 className="mt-6 text-2xl font-bold text-slate-900">
               No Students Found
@@ -402,7 +402,7 @@ export default function Attendance() {
           </p>
         ) : (
           <div className="mt-6 overflow-x-auto">
-            <table className="w-full min-w-[560px] text-left">
+            <table className="w-full min-w-[440px] text-left text-sm sm:text-base">
               <thead>
                 <tr className="border-b border-slate-200 text-sm uppercase tracking-wide text-slate-500">
                   <th className="py-3 pr-4">Date</th>

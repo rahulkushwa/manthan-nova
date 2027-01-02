@@ -66,21 +66,21 @@ export default function EditNote() {
 
   if (loading) {
     return (
-      <div className="p-8 text-xl font-semibold">
+      <div className="p-5 sm:p-8 text-xl font-semibold">
         Loading...
       </div>
     );
   }
 
   return (
-    <div className="p-8">
+    <div className="p-5 sm:p-8">
       <h1 className="mb-8 text-3xl font-bold">
         Edit Note
       </h1>
 
       <form
         onSubmit={handleSubmit}
-        className="space-y-6 rounded-3xl bg-white p-8 shadow-lg"
+        className="space-y-6 rounded-3xl bg-white p-5 sm:p-8 shadow-lg"
       >
         <select
           name="class"

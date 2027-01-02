@@ -69,7 +69,7 @@ export default function Stats() {
                   y: -10,
                   scale: 1.03,
                 }}
-                className="group relative overflow-hidden rounded-[30px] border border-white/20 bg-white/95 p-8 shadow-[0_15px_50px_rgba(15,23,42,.12)] backdrop-blur-xl transition-all duration-500"
+                className="group relative overflow-hidden rounded-[30px] border border-white/20 bg-white/95 p-5 sm:p-8 shadow-[0_15px_50px_rgba(15,23,42,.12)] backdrop-blur-xl transition-all duration-500"
               >
 
                 <div
@@ -81,7 +81,7 @@ export default function Stats() {
                   />
                 </div>
 
-                <h2 className="text-5xl font-extrabold tracking-tight text-slate-900">
+                <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900">
                   {item.number}
                 </h2>
 

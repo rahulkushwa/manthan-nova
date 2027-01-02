@@ -61,7 +61,7 @@ export default function EditStudent() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-100 p-8">
+    <div className="min-h-screen bg-slate-100 p-5 sm:p-8">
       <div className="mb-8">
         <h1 className="text-4xl font-black">
           Edit Student

@@ -106,7 +106,7 @@ export default function Contact() {
         subtitle="Questions about admissions, batches, fees or a free demo class? Call, WhatsApp or visit us — whichever is easiest for you."
       />
 
-      <section className="bg-slate-50 py-24">
+      <section className="bg-slate-50 py-14 sm:py-24">
         <Container>
           <div className="grid gap-8 sm:grid-cols-2 xl:grid-cols-4">
             {contactOptions.map((option) => {
@@ -115,7 +115,7 @@ export default function Contact() {
               return (
                 <article
                   key={option.title}
-                  className="flex flex-col rounded-3xl border border-slate-200 bg-white p-8 transition duration-500 hover:-translate-y-2 hover:shadow-2xl"
+                  className="flex flex-col rounded-3xl border border-slate-200 bg-white p-5 sm:p-8 transition duration-500 hover:-translate-y-2 hover:shadow-2xl"
                 >
                   <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-100 text-blue-700">
                     <Icon className="h-7 w-7" />

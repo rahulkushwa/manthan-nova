@@ -73,7 +73,7 @@ export default function FAQ() {
         subtitle="Everything you need to know about classes, subjects, batches and admissions at Manthan Nova."
       />
 
-      <section className="bg-slate-50 py-24">
+      <section className="bg-slate-50 py-14 sm:py-24">
         <Container>
           <SectionTitle
             badge="FAQ"

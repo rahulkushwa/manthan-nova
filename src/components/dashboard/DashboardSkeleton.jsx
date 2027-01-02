@@ -1,6 +1,6 @@
 export default function DashboardSkeleton() {
   return (
-    <div className="animate-pulse p-8">
+    <div className="animate-pulse p-5 sm:p-8">
 
       {/* Hero */}
 

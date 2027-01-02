@@ -11,7 +11,7 @@ export default function EmptyState({
 
   return (
 
-    <div className="flex min-h-[320px] flex-col items-center justify-center rounded-3xl border border-dashed border-slate-300 bg-white p-10 text-center">
+    <div className="flex min-h-[320px] flex-col items-center justify-center rounded-3xl border border-dashed border-slate-300 bg-white p-6 sm:p-10 text-center">
 
       <div className="rounded-full bg-slate-100 p-5">
 

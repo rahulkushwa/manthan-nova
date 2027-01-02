@@ -102,7 +102,7 @@ export default function Enquiries() {
       </GlassPanel>
 
       <GlassPanel>
-        <div className="mb-5 flex flex-wrap gap-2">
+        <div className="mb-5 grid grid-cols-4 gap-2 sm:flex sm:flex-wrap">
           {FILTERS.map((item) => (
             <button
               key={item}
@@ -178,7 +178,7 @@ export default function Enquiries() {
                     </div>
                   </div>
 
-                  <div className="mt-4 flex flex-wrap gap-2">
+                  <div className="mt-4 grid grid-cols-4 gap-2 sm:flex sm:flex-wrap">
                     {phoneDigits && (
                       <>
                         <a

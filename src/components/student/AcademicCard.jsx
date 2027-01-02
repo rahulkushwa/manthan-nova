@@ -32,7 +32,7 @@ export default function AcademicCard({
   ];
 
   return (
-    <div className="rounded-[32px] bg-white p-8 shadow-xl">
+    <div className="rounded-[32px] bg-white p-5 sm:p-8 shadow-xl">
 
       <div className="mb-8">
 

@@ -166,7 +166,7 @@ export default function Settings() {
   ];
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-6 sm:space-y-10">
       <GlassPanel className="overflow-hidden bg-gradient-to-r from-blue-700 via-indigo-700 to-slate-900 text-white">
         <div className="flex items-center gap-5">
           <div className="rounded-3xl bg-white/20 p-5">

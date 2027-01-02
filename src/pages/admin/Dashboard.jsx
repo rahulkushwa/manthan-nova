@@ -112,11 +112,11 @@ const quickActions = [
   }
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-6 sm:space-y-10">
 
       {/* Hero */}
 
-      <div className="relative overflow-hidden rounded-[36px] bg-gradient-to-br from-slate-900 via-slate-800 to-blue-900 p-10 text-white shadow-2xl">
+      <div className="relative overflow-hidden rounded-[36px] bg-gradient-to-br from-slate-900 via-slate-800 to-blue-900 p-6 sm:p-10 text-white shadow-2xl">
 
         <div className="absolute -right-16 -top-16 h-72 w-72 rounded-full bg-blue-500/20 blur-[120px]" />
 
@@ -128,7 +128,7 @@ const quickActions = [
             Admin Dashboard
           </p>
 
-          <h1 className="mt-4 text-5xl font-black">
+          <h1 className="mt-4 text-4xl sm:text-5xl font-black">
             Welcome Back 👋
           </h1>
 
@@ -187,7 +187,7 @@ const quickActions = [
               className="group"
             >
 
-              <GlassCard className="relative overflow-hidden p-6 transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-2xl">
+              <GlassCard className="relative overflow-hidden p-4 sm:p-6 transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-2xl">
 
                 <div className="absolute right-0 top-0 h-32 w-32 rounded-full bg-gradient-to-br from-white/20 to-transparent blur-2xl" />
 
@@ -195,18 +195,18 @@ const quickActions = [
 
                   <div>
 
-                    <p className="text-slate-500">
+                    <p className="text-sm text-slate-500 sm:text-base">
                       {card.title}
                     </p>
 
-                    <h2 className="mt-3 text-4xl font-black">
+                    <h2 className="mt-2 text-3xl font-black sm:mt-3 sm:text-4xl">
                       {card.value}
                     </h2>
 
                   </div>
 
                   <div
-                    className={`flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-r ${card.color} shadow-lg`}
+                    className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl sm:h-16 sm:w-16 bg-gradient-to-r ${card.color} shadow-lg`}
                   >
 
                     <Icon
@@ -321,7 +321,7 @@ const quickActions = [
       {stats.students === 0 &&
         stats.notes === 0 && (
 
-          <GlassPanel className="py-16 text-center">
+          <GlassPanel className="py-10 sm:py-16 text-center">
 
             <div className="mx-auto flex h-24 w-24 items-center justify-center rounded-full bg-gradient-to-r from-blue-600 to-indigo-700 text-white shadow-xl">
 
@@ -386,7 +386,7 @@ const quickActions = [
 
           {stats.recentNotes.length === 0 ? (
 
-            <div className="rounded-3xl border border-dashed border-slate-300 py-16 text-center">
+            <div className="rounded-3xl border border-dashed border-slate-300 py-10 sm:py-16 text-center">
 
               <BookOpen
                 size={55}

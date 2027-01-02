@@ -7,7 +7,7 @@ export default function ProfileHero({
   profile,
 }) {
   return (
-    <div className="relative overflow-hidden rounded-[32px] border border-white/20 bg-white/60 p-8 shadow-2xl backdrop-blur-xl">
+    <div className="relative overflow-hidden rounded-[32px] border border-white/20 bg-white/60 p-5 sm:p-8 shadow-2xl backdrop-blur-xl">
 
       <div className="absolute -right-10 -top-10 h-48 w-48 rounded-full bg-blue-500/10 blur-[80px]" />
 
@@ -15,7 +15,7 @@ export default function ProfileHero({
 
       <div className="relative flex flex-col items-center gap-6 md:flex-row">
 
-        <div className="flex h-32 w-32 items-center justify-center rounded-full bg-gradient-to-r from-blue-600 to-indigo-700 text-5xl font-black text-white shadow-xl">
+        <div className="flex h-32 w-32 items-center justify-center rounded-full bg-gradient-to-r from-blue-600 to-indigo-700 text-4xl sm:text-5xl font-black text-white shadow-xl">
 
           {(profile?.name || "S")
             .charAt(0)

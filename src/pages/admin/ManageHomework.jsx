@@ -73,14 +73,14 @@ export default function ManageHomework() {
 
   if (loading) {
     return (
-      <div className="p-8 text-xl font-semibold">
+      <div className="p-5 sm:p-8 text-xl font-semibold">
         Loading Homework...
       </div>
     );
   }
 
   return (
-    <div className="p-8">
+    <div className="p-5 sm:p-8">
 
       <h1 className="mb-8 text-3xl font-bold">
 
@@ -90,7 +90,7 @@ export default function ManageHomework() {
 
       {homeworks.length === 0 ? (
 
-        <div className="rounded-3xl bg-white p-10 text-center shadow-lg">
+        <div className="rounded-3xl bg-white p-6 sm:p-10 text-center shadow-lg">
 
           <h2 className="text-xl font-semibold">
 

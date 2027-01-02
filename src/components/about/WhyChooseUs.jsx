@@ -60,7 +60,7 @@ export default function WhyChooseUs() {
               Why Parents Choose Us
             </span>
 
-            <h2 className="mt-6 text-5xl font-extrabold leading-tight text-slate-900">
+            <h2 className="mt-6 text-4xl sm:text-5xl font-extrabold leading-tight text-slate-900">
               Building Confidence,
               One Student At A Time.
             </h2>
@@ -114,7 +114,7 @@ export default function WhyChooseUs() {
 
                 <div
                   key={item.label}
-                  className="rounded-[28px] border border-slate-200 bg-slate-50 p-8 text-center transition duration-500 hover:-translate-y-2 hover:shadow-xl"
+                  className="rounded-[28px] border border-slate-200 bg-slate-50 p-5 sm:p-8 text-center transition duration-500 hover:-translate-y-2 hover:shadow-xl"
                 >
 
                   <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-700">

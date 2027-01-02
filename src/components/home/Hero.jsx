@@ -76,7 +76,7 @@ export default function Hero() {
               <img
                 src={heroImage}
                 alt="Manthan Nova"
-                className="h-[560px] w-[430px] rounded-[36px] border border-white/20 object-cover shadow-[0_30px_80px_rgba(0,0,0,0.35)]"
+                className="h-auto max-h-[560px] w-full max-w-[430px] rounded-[36px] border border-white/20 object-cover shadow-[0_30px_80px_rgba(0,0,0,0.35)]"
               />
 
               {/* Experience */}
@@ -89,9 +89,9 @@ export default function Hero() {
                   duration: 3,
                   repeat: Infinity,
                 }}
-                className="absolute -left-12 top-8 rounded-3xl border border-white/20 bg-white/90 p-6 shadow-2xl backdrop-blur-xl"
+                className="absolute left-2 top-4 rounded-2xl border border-white/20 bg-white/90 p-3 sm:-left-12 sm:top-8 sm:rounded-3xl sm:p-6 shadow-2xl backdrop-blur-xl"
               >
-                <h3 className="text-4xl font-bold text-blue-900">
+                <h3 className="text-2xl font-bold text-blue-900 sm:text-4xl">
                   6+
                 </h3>
 
@@ -111,9 +111,9 @@ export default function Hero() {
                   repeat: Infinity,
                   delay: 1,
                 }}
-                className="absolute -right-12 top-36 rounded-3xl border border-white/20 bg-white/90 p-6 shadow-2xl backdrop-blur-xl"
+                className="absolute right-2 top-28 rounded-2xl border border-white/20 bg-white/90 p-3 sm:-right-12 sm:top-36 sm:rounded-3xl sm:p-6 shadow-2xl backdrop-blur-xl"
               >
-                <h3 className="text-4xl font-bold text-blue-900">
+                <h3 className="text-2xl font-bold text-blue-900 sm:text-4xl">
                   500+
                 </h3>
 
@@ -133,7 +133,7 @@ export default function Hero() {
                   repeat: Infinity,
                   delay: 0.5,
                 }}
-                className="absolute -left-8 bottom-20 rounded-3xl border border-white/20 bg-white/90 p-5 shadow-2xl backdrop-blur-xl"
+                className="absolute left-2 bottom-16 rounded-2xl border border-white/20 bg-white/90 p-3 sm:-left-8 sm:bottom-20 sm:rounded-3xl sm:p-5 shadow-2xl backdrop-blur-xl"
               >
                 <h3 className="text-2xl font-bold text-blue-900">
                   20–30
@@ -155,7 +155,7 @@ export default function Hero() {
                   repeat: Infinity,
                   delay: 1.5,
                 }}
-                className="absolute -right-10 bottom-8 rounded-3xl bg-gradient-to-r from-amber-400 to-yellow-300 px-8 py-5 shadow-2xl"
+                className="absolute right-2 bottom-4 rounded-2xl bg-gradient-to-r from-amber-400 to-yellow-300 px-4 py-2.5 sm:-right-10 sm:bottom-8 sm:rounded-3xl sm:px-8 sm:py-5 shadow-2xl"
               >
                 <p className="text-lg font-bold text-slate-900">
                   Free Demo

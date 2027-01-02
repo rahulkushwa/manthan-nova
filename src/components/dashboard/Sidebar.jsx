@@ -9,6 +9,7 @@ import {
   User,
   CreditCard,
   History,
+  CalendarDays,
 } from "lucide-react";
 
 import {
@@ -48,6 +49,12 @@ const links = [
     title: "Announcements",
     path: "/dashboard/announcements",
     icon: Bell,
+  },
+
+  {
+    title: "Attendance",
+    path: "/dashboard/attendance",
+    icon: CalendarDays,
   },
 
   {
@@ -207,6 +214,7 @@ export default function Sidebar({
               <NavLink
                 key={item.title}
                 to={item.path}
+                end={item.path === "/dashboard"}
                 state={{
                   from: location.pathname,
                 }}

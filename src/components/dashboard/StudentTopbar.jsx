@@ -6,6 +6,7 @@ import {
 } from "lucide-react";
 
 import { Link } from "react-router-dom";
+import { useEffect, useState } from "react";
 
 import { useAuth } from "../../context/AuthContext";
 import { useStudentProfile } from "../../context/StudentProfileContext";
@@ -22,6 +23,22 @@ export default function StudentTopbar({
     profile,
     loading,
   } = useStudentProfile();
+
+  const [announcementCount, setAnnouncementCount] = useState(0);
+
+  useEffect(() => {
+    if (!profile?.class) return undefined;
+    let unsubscribe;
+    import("../../services/studentAnnouncementService").then(
+      ({ subscribeStudentAnnouncements }) => {
+        unsubscribe = subscribeStudentAnnouncements(
+          profile.class,
+          (list) => setAnnouncementCount(list.length)
+        );
+      }
+    );
+    return () => unsubscribe && unsubscribe();
+  }, [profile?.class]);
 
   const today = new Date().toLocaleDateString(
     "en-IN",
@@ -93,13 +110,18 @@ export default function StudentTopbar({
 
           {/* Notifications */}
 
-          <button className="relative rounded-xl bg-slate-100 p-3 transition hover:bg-slate-200">
-
+          <Link
+            to="/dashboard/announcements"
+            title="Announcements"
+            className="relative rounded-xl bg-slate-100 p-3 transition hover:bg-slate-200"
+          >
             <Bell size={20} />
-
-            <span className="absolute right-2 top-2 h-2.5 w-2.5 rounded-full bg-red-500" />
-
-          </button>
+            {announcementCount > 0 && (
+              <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1 text-[11px] font-bold text-white">
+                {announcementCount}
+              </span>
+            )}
+          </Link>
 
           {/* Student Details */}
 

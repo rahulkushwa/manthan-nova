@@ -9,11 +9,33 @@ import {
   useNavigate,
 } from "react-router-dom";
 
+import { useEffect, useState } from "react";
+
 export default function ProfileStats({
   profile,
   dashboard,
 }) {
   const navigate = useNavigate();
+
+  const [attendancePct, setAttendancePct] = useState(null);
+
+  useEffect(() => {
+    if (!profile?.id) return;
+    import("../../services/attendanceService")
+      .then(({ getStudentAttendance }) =>
+        getStudentAttendance(profile.id)
+      )
+      .then((records) => {
+        if (!records.length) return setAttendancePct(0);
+        const present = records.filter(
+          (r) => r.status === "present" || r.status === "late"
+        ).length;
+        setAttendancePct(
+          Math.round((present / records.length) * 100)
+        );
+      })
+      .catch(() => setAttendancePct(null));
+  }, [profile?.id]);
 
   const stats = [
     {
@@ -38,8 +60,10 @@ export default function ProfileStats({
     },
     {
       title: "Attendance",
-      value: "—",
-      subtitle: "Coming Soon",
+      value:
+        attendancePct === null ? "—" : `${attendancePct}%`,
+      subtitle: "Present",
+      path: "/dashboard/attendance",
       icon: CalendarCheck2,
       color: "from-emerald-500 to-green-600",
     },

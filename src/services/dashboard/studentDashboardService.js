@@ -19,16 +19,14 @@ export async function getStudentDashboardStats(
     getDocs(
       query(
         collection(db, "notes"),
-        where("class", "==", String(studentClass)),
-        orderBy("uploadedAt", "desc")
+        where("class", "==", String(studentClass))
       )
     ),
 
     getDocs(
       query(
         collection(db, "homeworks"),
-        where("class", "==", String(studentClass)),
-        orderBy("createdAt", "desc")
+        where("class", "==", String(studentClass))
       )
     ),
 
@@ -43,17 +41,18 @@ export async function getStudentDashboardStats(
 
   /* ================= NOTES ================= */
 
-  const notes = notesSnapshot.docs.map((doc) => ({
-    id: doc.id,
-    ...doc.data(),
-  }));
+  const byTime = (field) => (a, b) =>
+    (b[field]?.toMillis?.() || 0) - (a[field]?.toMillis?.() || 0);
+
+  const notes = notesSnapshot.docs
+    .map((doc) => ({ id: doc.id, ...doc.data() }))
+    .sort(byTime("uploadedAt"));
 
   /* ================= HOMEWORK ================= */
 
-  const homework = homeworkSnapshot.docs.map((doc) => ({
-    id: doc.id,
-    ...doc.data(),
-  }));
+  const homework = homeworkSnapshot.docs
+    .map((doc) => ({ id: doc.id, ...doc.data() }))
+    .sort(byTime("createdAt"));
 
   /* ================= ANNOUNCEMENTS ================= */
 

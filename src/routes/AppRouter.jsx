@@ -1,3 +1,6 @@
+/* eslint-disable react-refresh/only-export-components -- route table with lazy pages */
+import { lazy, Suspense } from "react";
+
 import {
   createBrowserRouter,
   createRoutesFromElements,
@@ -5,70 +8,78 @@ import {
 } from "react-router-dom";
 
 import MainLayout from "../layouts/MainLayout";
-import DashboardLayout from "../layouts/DashboardLayout";
-import AdminLayout from "../layouts/AdminLayout";
+const DashboardLayout = lazy(() => import("../layouts/DashboardLayout"));
+const AdminLayout = lazy(() => import("../layouts/AdminLayout"));
 import ProtectedRoute from "./ProtectedRoute";
 
 // ================= PUBLIC PAGES =================
 
 import Home from "../pages/Home";
-import About from "../pages/About";
-import Courses from "../pages/Courses";
-import Testimonials from "../pages/Testimonials";
-import Notes from "../pages/Notes";
-import FAQ from "../pages/FAQ";
-import Admission from "../pages/Admission";
-import Contact from "../pages/Contact";
-import NotFound from "../pages/NotFound";
+const About = lazy(() => import("../pages/About"));
+const Courses = lazy(() => import("../pages/Courses"));
+const Testimonials = lazy(() => import("../pages/Testimonials"));
+const Notes = lazy(() => import("../pages/Notes"));
+const FAQ = lazy(() => import("../pages/FAQ"));
+const Admission = lazy(() => import("../pages/Admission"));
+const Contact = lazy(() => import("../pages/Contact"));
+const NotFound = lazy(() => import("../pages/NotFound"));
 
 // ================= AUTH =================
 
-import Login from "../pages/auth/Login";
+const Login = lazy(() => import("../pages/auth/Login"));
 
 // ================= STUDENT =================
 
-import Dashboard from "../pages/student/Dashboard";
-import StudentNotes from "../pages/student/Notes";
-import StudentHomework from "../pages/student/Homework";
-import StudentAnnouncements from "../pages/student/Announcements";
-import StudentAttendance from "../pages/student/Attendance";
-import Profile from "../pages/student/Profile";
+const Dashboard = lazy(() => import("../pages/student/Dashboard"));
+const StudentNotes = lazy(() => import("../pages/student/Notes"));
+const StudentHomework = lazy(() => import("../pages/student/Homework"));
+const StudentAnnouncements = lazy(() => import("../pages/student/Announcements"));
+const StudentAttendance = lazy(() => import("../pages/student/Attendance"));
+const Profile = lazy(() => import("../pages/student/Profile"));
 
-import StudentFees from "../pages/student/fees/Fees";
-import PaymentHistory from "../pages/student/fees/PaymentHistory";
+const StudentFees = lazy(() => import("../pages/student/fees/Fees"));
+const PaymentHistory = lazy(() => import("../pages/student/fees/PaymentHistory"));
 
 // ================= ADMIN =================
 
-import AdminDashboard from "../pages/admin/Dashboard";
+const AdminDashboard = lazy(() => import("../pages/admin/Dashboard"));
 
-import UploadNotes from "../pages/admin/UploadNotes";
-import ManageNotes from "../pages/admin/ManageNotes";
-import EditNote from "../pages/admin/EditNote";
+const UploadNotes = lazy(() => import("../pages/admin/UploadNotes"));
+const ManageNotes = lazy(() => import("../pages/admin/ManageNotes"));
+const EditNote = lazy(() => import("../pages/admin/EditNote"));
 
-import UploadHomework from "../pages/admin/UploadHomework";
-import ManageHomework from "../pages/admin/ManageHomework";
-import EditHomework from "../pages/admin/EditHomework";
+const UploadHomework = lazy(() => import("../pages/admin/UploadHomework"));
+const ManageHomework = lazy(() => import("../pages/admin/ManageHomework"));
+const EditHomework = lazy(() => import("../pages/admin/EditHomework"));
 
-import AddStudent from "../pages/admin/AddStudent";
-import ManageStudents from "../pages/admin/ManageStudents";
-import EditStudent from "../pages/admin/EditStudent";
+const AddStudent = lazy(() => import("../pages/admin/AddStudent"));
+const ManageStudents = lazy(() => import("../pages/admin/ManageStudents"));
+const EditStudent = lazy(() => import("../pages/admin/EditStudent"));
 
-import Announcements from "../pages/admin/Announcements";
-import Teachers from "../pages/admin/Teachers";
-import Attendance from "../pages/admin/Attendance";
-import Settings from "../pages/admin/Settings";
+const Announcements = lazy(() => import("../pages/admin/Announcements"));
+const Teachers = lazy(() => import("../pages/admin/Teachers"));
+const Attendance = lazy(() => import("../pages/admin/Attendance"));
+const Settings = lazy(() => import("../pages/admin/Settings"));
 
 // ================= FEES =================
 
-import FeesDashboard from "../pages/admin/fees/Dashboard";
-import AddFee from "../pages/admin/fees/AddFee";
-import ManageFees from "../pages/admin/fees/ManageFees";
-import EditFee from "../pages/admin/fees/EditFee";
-import EditFeeStructure from "../pages/admin/fees/EditFeeStructure";
-import FeeHistory from "../pages/admin/fees/FeeHistory";
-import RecordPayment from "../pages/admin/fees/RecordPayment";
-import FeeReceipt from "../pages/admin/fees/FeeReceipt";
+const FeesDashboard = lazy(() => import("../pages/admin/fees/Dashboard"));
+const AddFee = lazy(() => import("../pages/admin/fees/AddFee"));
+const ManageFees = lazy(() => import("../pages/admin/fees/ManageFees"));
+const EditFee = lazy(() => import("../pages/admin/fees/EditFee"));
+const EditFeeStructure = lazy(() => import("../pages/admin/fees/EditFeeStructure"));
+const FeeHistory = lazy(() => import("../pages/admin/fees/FeeHistory"));
+const RecordPayment = lazy(() => import("../pages/admin/fees/RecordPayment"));
+const FeeReceipt = lazy(() => import("../pages/admin/fees/FeeReceipt"));
 
+
+function PageFallback() {
+  return (
+    <div className="flex min-h-[50vh] items-center justify-center">
+      <div className="h-10 w-10 animate-spin rounded-full border-4 border-slate-200 border-t-blue-600" />
+    </div>
+  );
+}
 
 const router = createBrowserRouter(
   createRoutesFromElements(
@@ -79,32 +90,32 @@ const router = createBrowserRouter(
 
         <Route index element={<Home />} />
 
-        <Route path="about" element={<About />} />
+        <Route path="about" element={<Suspense fallback={<PageFallback />}><About /></Suspense>} />
 
-        <Route path="courses" element={<Courses />} />
+        <Route path="courses" element={<Suspense fallback={<PageFallback />}><Courses /></Suspense>} />
 
         <Route
           path="testimonials"
-          element={<Testimonials />}
+          element={<Suspense fallback={<PageFallback />}><Testimonials /></Suspense>}
         />
 
-        <Route path="notes" element={<Notes />} />
+        <Route path="notes" element={<Suspense fallback={<PageFallback />}><Notes /></Suspense>} />
 
-        <Route path="faq" element={<FAQ />} />
+        <Route path="faq" element={<Suspense fallback={<PageFallback />}><FAQ /></Suspense>} />
 
         <Route
           path="admission"
-          element={<Admission />}
+          element={<Suspense fallback={<PageFallback />}><Admission /></Suspense>}
         />
 
         <Route
           path="contact"
-          element={<Contact />}
+          element={<Suspense fallback={<PageFallback />}><Contact /></Suspense>}
         />
 
         <Route
           path="*"
-          element={<NotFound />}
+          element={<Suspense fallback={<PageFallback />}><NotFound /></Suspense>}
         />
 
       </Route>
@@ -114,7 +125,7 @@ const router = createBrowserRouter(
 
       <Route
         path="/login"
-        element={<Login />}
+        element={<Suspense fallback={<PageFallback />}><Login /></Suspense>}
       />
 
 
@@ -124,49 +135,49 @@ const router = createBrowserRouter(
         path="/dashboard"
         element={
           <ProtectedRoute>
-            <DashboardLayout />
+            <Suspense fallback={<PageFallback />}><DashboardLayout /></Suspense>
           </ProtectedRoute>
         }
       >
 
         <Route
           index
-          element={<Dashboard />}
+          element={<Suspense fallback={<PageFallback />}><Dashboard /></Suspense>}
         />
 
         <Route
           path="notes"
-          element={<StudentNotes />}
+          element={<Suspense fallback={<PageFallback />}><StudentNotes /></Suspense>}
         />
 
         <Route
           path="homework"
-          element={<StudentHomework />}
+          element={<Suspense fallback={<PageFallback />}><StudentHomework /></Suspense>}
         />
 
         <Route
           path="announcements"
-          element={<StudentAnnouncements />}
+          element={<Suspense fallback={<PageFallback />}><StudentAnnouncements /></Suspense>}
         />
 
         <Route
           path="attendance"
-          element={<StudentAttendance />}
+          element={<Suspense fallback={<PageFallback />}><StudentAttendance /></Suspense>}
         />
 
         <Route
           path="profile"
-          element={<Profile />}
+          element={<Suspense fallback={<PageFallback />}><Profile /></Suspense>}
         />
 
         <Route
           path="fees"
-          element={<StudentFees />}
+          element={<Suspense fallback={<PageFallback />}><StudentFees /></Suspense>}
         />
 
         <Route
           path="payment-history"
-          element={<PaymentHistory />}
+          element={<Suspense fallback={<PageFallback />}><PaymentHistory /></Suspense>}
         />
 
       </Route>
@@ -178,14 +189,14 @@ const router = createBrowserRouter(
         path="/admin"
         element={
           <ProtectedRoute>
-            <AdminLayout />
+            <Suspense fallback={<PageFallback />}><AdminLayout /></Suspense>
           </ProtectedRoute>
         }
       >
 
         <Route
           index
-          element={<AdminDashboard />}
+          element={<Suspense fallback={<PageFallback />}><AdminDashboard /></Suspense>}
         />
 
 
@@ -193,17 +204,17 @@ const router = createBrowserRouter(
 
         <Route
           path="upload-notes"
-          element={<UploadNotes />}
+          element={<Suspense fallback={<PageFallback />}><UploadNotes /></Suspense>}
         />
 
         <Route
           path="manage-notes"
-          element={<ManageNotes />}
+          element={<Suspense fallback={<PageFallback />}><ManageNotes /></Suspense>}
         />
 
         <Route
           path="edit-note/:id"
-          element={<EditNote />}
+          element={<Suspense fallback={<PageFallback />}><EditNote /></Suspense>}
         />
 
 
@@ -211,17 +222,17 @@ const router = createBrowserRouter(
 
         <Route
           path="upload-homework"
-          element={<UploadHomework />}
+          element={<Suspense fallback={<PageFallback />}><UploadHomework /></Suspense>}
         />
 
         <Route
           path="manage-homework"
-          element={<ManageHomework />}
+          element={<Suspense fallback={<PageFallback />}><ManageHomework /></Suspense>}
         />
 
         <Route
           path="edit-homework/:id"
-          element={<EditHomework />}
+          element={<Suspense fallback={<PageFallback />}><EditHomework /></Suspense>}
         />
 
 
@@ -229,17 +240,17 @@ const router = createBrowserRouter(
 
         <Route
           path="add-student"
-          element={<AddStudent />}
+          element={<Suspense fallback={<PageFallback />}><AddStudent /></Suspense>}
         />
 
         <Route
           path="manage-students"
-          element={<ManageStudents />}
+          element={<Suspense fallback={<PageFallback />}><ManageStudents /></Suspense>}
         />
 
         <Route
           path="edit-student/:id"
-          element={<EditStudent />}
+          element={<Suspense fallback={<PageFallback />}><EditStudent /></Suspense>}
         />
 
 
@@ -247,7 +258,7 @@ const router = createBrowserRouter(
 
         <Route
           path="announcements"
-          element={<Announcements />}
+          element={<Suspense fallback={<PageFallback />}><Announcements /></Suspense>}
         />
 
 
@@ -255,17 +266,17 @@ const router = createBrowserRouter(
 
         <Route
           path="teachers"
-          element={<Teachers />}
+          element={<Suspense fallback={<PageFallback />}><Teachers /></Suspense>}
         />
 
         <Route
           path="attendance"
-          element={<Attendance />}
+          element={<Suspense fallback={<PageFallback />}><Attendance /></Suspense>}
         />
 
         <Route
           path="settings"
-          element={<Settings />}
+          element={<Suspense fallback={<PageFallback />}><Settings /></Suspense>}
         />
 
 
@@ -273,44 +284,44 @@ const router = createBrowserRouter(
 
         <Route
           path="fees"
-          element={<FeesDashboard />}
+          element={<Suspense fallback={<PageFallback />}><FeesDashboard /></Suspense>}
         />
 
         <Route
           path="fees/add"
-          element={<AddFee />}
+          element={<Suspense fallback={<PageFallback />}><AddFee /></Suspense>}
         />
 
         <Route
           path="fees/manage"
-          element={<ManageFees />}
+          element={<Suspense fallback={<PageFallback />}><ManageFees /></Suspense>}
         />
 
         {/* Edit Monthly Fee Structure */}
       <Route
   path="fees/edit-structure/:studentId"
-  element={<EditFeeStructure />}
+  element={<Suspense fallback={<PageFallback />}><EditFeeStructure /></Suspense>}
 />
 
         {/* Legacy / Individual Fee Record Edit */}
         <Route
           path="fees/edit/:id"
-          element={<EditFee />}
+          element={<Suspense fallback={<PageFallback />}><EditFee /></Suspense>}
         />
 
         <Route
           path="fees/payment/:id"
-          element={<RecordPayment />}
+          element={<Suspense fallback={<PageFallback />}><RecordPayment /></Suspense>}
         />
 
         <Route
           path="fees/receipt/:id"
-          element={<FeeReceipt />}
+          element={<Suspense fallback={<PageFallback />}><FeeReceipt /></Suspense>}
         />
 
         <Route
           path="fees/history"
-          element={<FeeHistory />}
+          element={<Suspense fallback={<PageFallback />}><FeeHistory /></Suspense>}
         />
 
       </Route>

@@ -6,7 +6,7 @@ import {
 } from "lucide-react";
 import { motion } from "framer-motion";
 import Container from "../ui/Container";
-import teacherImage from "../../assets/images/teacher.png";
+import teacherImage from "../../assets/images/teacherImage";
 
 const highlights = [
   "6+ Years of Teaching Experience",

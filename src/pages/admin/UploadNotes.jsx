@@ -1,4 +1,5 @@
 import { useState } from "react";
+import toast from "react-hot-toast";
 import { uploadNote } from "../../services/notesService";
 
 export default function UploadNotes() {
@@ -32,7 +33,7 @@ export default function UploadNotes() {
       !formData.title ||
       !formData.file
     ) {
-      alert("Please fill all required fields.");
+      toast.error("Please fill all required fields.");
       return;
     }
 
@@ -41,7 +42,7 @@ export default function UploadNotes() {
 
       await uploadNote(formData);
 
-      alert("Notes uploaded successfully!");
+      toast.success("Notes uploaded successfully!");
 
       setFormData({
         class: "",
@@ -55,7 +56,7 @@ export default function UploadNotes() {
       e.target.reset();
     } catch (error) {
       console.error(error);
-      alert("Upload failed.");
+      toast.error("Upload failed.");
     } finally {
       setLoading(false);
     }

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import toast from "react-hot-toast";
 import { useNavigate, useParams } from "react-router-dom";
 import {
   ArrowLeft,
@@ -59,7 +60,7 @@ export default function EditFeeStructure() {
           await getFeeStructureByStudentId(studentId);
 
         if (!data) {
-          alert(
+          toast.error(
             "No active fee structure found for this student."
           );
 
@@ -87,7 +88,7 @@ export default function EditFeeStructure() {
       } catch (error) {
         console.error(error);
 
-        alert(
+        toast.error(
           "Unable to load fee structure."
         );
 
@@ -108,14 +109,14 @@ export default function EditFeeStructure() {
     const fee = Number(monthlyFee);
 
     if (!fee || fee <= 0) {
-      alert(
+      toast.error(
         "Please enter a valid monthly fee."
       );
       return;
     }
 
     if (!startMonth || !startYear) {
-      alert(
+      toast.error(
         "Please select the starting month and year."
       );
       return;
@@ -134,15 +135,13 @@ export default function EditFeeStructure() {
         }
       );
 
-      alert(
-        "Monthly fee structure updated successfully."
-      );
+      toast.success("Monthly fee structure updated successfully.");
 
       navigate("/admin/fees/manage");
     } catch (error) {
       console.error(error);
 
-      alert(
+      toast.error(
         error?.message ||
           "Unable to update monthly fee structure."
       );

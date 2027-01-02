@@ -2,6 +2,7 @@ import {
   useEffect,
   useState,
 } from "react";
+import toast from "react-hot-toast";
 
 import {
   useNavigate,
@@ -48,7 +49,7 @@ export default function FeeReceipt() {
 
         if (!data) {
 
-          alert("Receipt not found.");
+          toast.error("Receipt not found.");
 
           navigate("/admin/fees/manage");
 
@@ -62,7 +63,7 @@ export default function FeeReceipt() {
 
         console.error(err);
 
-        alert("Unable to load receipt.");
+        toast.error("Unable to load receipt.");
 
       } finally {
 

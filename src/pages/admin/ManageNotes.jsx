@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 import { FileText, Trash2, Pencil } from "lucide-react";
 import { deleteDoc, doc } from "firebase/firestore";
@@ -39,10 +40,10 @@ export default function ManageNotes() {
 
       setNotes((prev) => prev.filter((note) => note.id !== id));
 
-      alert("Note deleted successfully.");
+      toast.success("Note deleted successfully.");
     } catch (error) {
       console.error(error);
-      alert("Failed to delete note.");
+      toast.error("Failed to delete note.");
     }
   }
 

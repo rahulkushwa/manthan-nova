@@ -358,7 +358,7 @@ export default function Attendance() {
                   </div>
                 </div>
 
-                <div className="flex gap-2">
+                <div className="flex flex-wrap gap-2">
                   {STATUSES.map((status) => {
                     const Icon = status.icon;
                     const isActive = marks[student.id] === status.value;
@@ -374,7 +374,7 @@ export default function Attendance() {
                             [student.id]: status.value,
                           }))
                         }
-                        className={`inline-flex items-center gap-1.5 rounded-xl border px-4 py-2.5 font-semibold transition ${
+                        className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2.5 text-sm font-semibold transition sm:px-4 sm:text-base ${
                           isActive ? status.activeClass : status.idleClass
                         }`}
                       >

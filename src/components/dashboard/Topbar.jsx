@@ -5,7 +5,11 @@ import {
   LogOut,
 } from "lucide-react";
 
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+
 import { useAuth } from "../../context/AuthContext";
+import { subscribePendingEnquiryCount } from "../../services/admissionService";
 
 export default function Topbar({
   onMenuClick,
@@ -16,6 +20,13 @@ export default function Topbar({
     profile,
     logout,
   } = useAuth();
+
+  const [pendingEnquiries, setPendingEnquiries] = useState(0);
+
+  useEffect(
+    () => subscribePendingEnquiryCount(setPendingEnquiries),
+    []
+  );
 
   const today = new Date().toLocaleDateString(
     "en-IN",
@@ -98,13 +109,25 @@ export default function Topbar({
 
           {/* Notification */}
 
-          <button className="relative rounded-xl bg-slate-100 p-3 transition hover:bg-slate-200">
+          <Link
+            to="/admin/enquiries"
+            title="Admission enquiries"
+            className="relative rounded-xl bg-slate-100 p-3 transition hover:bg-slate-200"
+          >
 
             <Bell size={20} />
 
-            <span className="absolute right-2 top-2 h-2.5 w-2.5 rounded-full bg-red-500" />
+            {pendingEnquiries > 0 && (
 
-          </button>
+              <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1 text-[11px] font-bold text-white">
+
+                {pendingEnquiries}
+
+              </span>
+
+            )}
+
+          </Link>
 
           {/* User */}
 

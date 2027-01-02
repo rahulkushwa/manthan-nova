@@ -101,38 +101,49 @@ export default function StudentForm({
 
 <div className="grid gap-6 md:grid-cols-2">
 
+  <label className="block">
+    <span className="mb-2 block font-medium text-slate-700">Student Name</span>
   <input
     name="name"
     placeholder="Student Name"
     value={formData.name}
     onChange={handleChange}
-    className="rounded-xl border p-4"
+    className="w-full rounded-xl border p-4"
     required
   />
+  </label>
 
+  <label className="block">
+    <span className="mb-2 block font-medium text-slate-700">Student Login Email</span>
   <input
     name="loginEmail"
     type="email"
     placeholder="Student Login Email"
     value={formData.loginEmail}
     onChange={handleChange}
-    className="rounded-xl border p-4"
+    className="w-full rounded-xl border p-4"
     required
   />
+  </label>
 
+  <label className="block">
+    <span className="mb-2 block font-medium text-slate-700">Student Phone</span>
   <input
     name="phone"
     placeholder="Student Phone"
     value={formData.phone}
     onChange={handleChange}
-    className="rounded-xl border p-4"
+    className="w-full rounded-xl border p-4"
   />
+  </label>
 
+  <label className="block">
+    <span className="mb-2 block font-medium text-slate-700">Class</span>
   <select
     name="class"
     value={formData.class}
     onChange={handleChange}
-    className="rounded-xl border p-4"
+    className="w-full rounded-xl border p-4"
     required
   >
     <option value="">Select Class</option>
@@ -143,25 +154,32 @@ export default function StudentForm({
       </option>
     ))}
   </select>
+  </label>
 
+  <label className="block">
+    <span className="mb-2 block font-medium text-slate-700">Board</span>
   <select
     name="board"
     value={formData.board}
     onChange={handleChange}
-    className="rounded-xl border p-4"
+    className="w-full rounded-xl border p-4"
   >
     <option>CBSE</option>
     <option>ICSE</option>
     <option>WB Board</option>
   </select>
+  </label>
 
+  <label className="block">
+    <span className="mb-2 block font-medium text-slate-700">School Name</span>
   <input
     name="school"
     placeholder="School Name"
     value={formData.school}
     onChange={handleChange}
-    className="rounded-xl border p-4"
+    className="w-full rounded-xl border p-4"
   />
+  </label>
 
 </div>
 
@@ -173,30 +191,39 @@ export default function StudentForm({
 
 <div className="grid gap-6 md:grid-cols-2">
 
+  <label className="block">
+    <span className="mb-2 block font-medium text-slate-700">Parent Name</span>
   <input
     name="parentName"
     placeholder="Parent Name"
     value={formData.parentName}
     onChange={handleChange}
-    className="rounded-xl border p-4"
+    className="w-full rounded-xl border p-4"
   />
+  </label>
 
+  <label className="block">
+    <span className="mb-2 block font-medium text-slate-700">Parent Email</span>
   <input
     name="parentEmail"
     type="email"
     placeholder="Parent Email"
     value={formData.parentEmail}
     onChange={handleChange}
-    className="rounded-xl border p-4"
+    className="w-full rounded-xl border p-4"
   />
+  </label>
 
+  <label className="block">
+    <span className="mb-2 block font-medium text-slate-700">Parent Phone</span>
   <input
     name="parentPhone"
     placeholder="Parent Phone"
     value={formData.parentPhone}
     onChange={handleChange}
-    className="rounded-xl border p-4"
+    className="w-full rounded-xl border p-4"
   />
+  </label>
 
 </div>
 
@@ -254,14 +281,14 @@ export default function StudentForm({
     name="admissionDate"
     value={formData.admissionDate}
     onChange={handleChange}
-    className="rounded-xl border p-4"
+    className="w-full rounded-xl border p-4"
   />
 
   <select
     name="status"
     value={formData.status}
     onChange={handleChange}
-    className="rounded-xl border p-4"
+    className="w-full rounded-xl border p-4"
   >
     <option value="active">
       Active

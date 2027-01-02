@@ -1,4 +1,5 @@
 import { useState } from "react";
+import toast from "react-hot-toast";
 import { uploadHomework } from "../../services/homeworkService";
 
 export default function UploadHomework() {
@@ -34,7 +35,7 @@ export default function UploadHomework() {
       !formData.description ||
       !formData.dueDate
     ) {
-      alert("Please fill all required fields.");
+      toast.error("Please fill all required fields.");
       return;
     }
 
@@ -43,7 +44,7 @@ export default function UploadHomework() {
 
       await uploadHomework(formData);
 
-      alert("Homework published successfully!");
+      toast.success("Homework published successfully!");
 
       setFormData({
         class: "",
@@ -61,7 +62,7 @@ export default function UploadHomework() {
 
       console.error(error);
 
-      alert("Failed to publish homework.");
+      toast.error("Failed to publish homework.");
 
     } finally {
 

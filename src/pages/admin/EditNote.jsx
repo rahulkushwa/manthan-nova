@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import toast from "react-hot-toast";
 import { useNavigate, useParams } from "react-router-dom";
 
 import {
@@ -25,7 +26,7 @@ export default function EditNote() {
       const note = await getNote(id);
 
       if (!note) {
-        alert("Note not found");
+        toast.error("Note not found");
         navigate("/admin/manage-notes");
         return;
       }
@@ -58,7 +59,7 @@ export default function EditNote() {
 
     await updateNote(id, formData);
 
-    alert("Note updated successfully.");
+    toast.success("Note updated successfully.");
 
     navigate("/admin/manage-notes");
   }

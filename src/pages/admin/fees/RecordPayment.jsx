@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import toast from "react-hot-toast";
 import { useNavigate, useParams } from "react-router-dom";
 
 import GlassPanel from "../../../components/ui/GlassPanel";
@@ -58,7 +59,7 @@ export default function RecordPayment() {
           await getFee(id);
 
         if (!selectedFee) {
-          alert(
+          toast.error(
             "Fee record not found."
           );
 
@@ -87,7 +88,7 @@ export default function RecordPayment() {
           err
         );
 
-        alert(
+        toast.error(
           "Unable to load fee details."
         );
       } finally {
@@ -205,7 +206,7 @@ export default function RecordPayment() {
     e.preventDefault();
 
     if (!paymentAmount) {
-      alert(
+      toast.error(
         "Enter payment amount."
       );
 
@@ -215,7 +216,7 @@ export default function RecordPayment() {
     if (
       paymentAmount <= 0
     ) {
-      alert(
+      toast.error(
         "Payment amount must be greater than zero."
       );
 
@@ -236,9 +237,7 @@ export default function RecordPayment() {
         result
       );
 
-      alert(
-        "Payment recorded successfully."
-      );
+      toast.success("Payment recorded successfully.");
 
       navigate(
         `/admin/fees/receipt/${id}`,
@@ -249,7 +248,7 @@ export default function RecordPayment() {
     } catch (err) {
       console.error(err);
 
-      alert(
+      toast.error(
         err.message ||
           "Unable to record payment."
       );

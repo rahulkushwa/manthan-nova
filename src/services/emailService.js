@@ -43,3 +43,30 @@ export async function sendStudentCredentialsEmail({
     }
   );
 }
+/**
+ * Generic fee email (reminder / payment confirmation) using the
+ * same EmailJS template; the text travels in the `message` variable.
+ */
+export async function sendFeeMessageEmail({
+  recipientEmail,
+  studentName,
+  message,
+}) {
+  if (!recipientEmail) {
+    throw new Error("Recipient email is required.");
+  }
+  if (!EMAILJS_SERVICE_ID || !EMAILJS_TEMPLATE_ID || !EMAILJS_PUBLIC_KEY) {
+    throw new Error("Email is not configured (EmailJS keys missing).");
+  }
+  return emailjs.send(
+    EMAILJS_SERVICE_ID,
+    EMAILJS_TEMPLATE_ID,
+    {
+      to_email: recipientEmail,
+      student_name: studentName,
+      message,
+      portal_url: STUDENT_PORTAL_URL,
+    },
+    { publicKey: EMAILJS_PUBLIC_KEY }
+  );
+}

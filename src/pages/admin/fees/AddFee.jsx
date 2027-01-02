@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { IndianRupee } from "lucide-react";
+import { IndianRupee, MessageCircle, Mail, Receipt, CheckCircle2 } from "lucide-react";
 import toast from "react-hot-toast";
 
 import GlassPanel from "../../../components/ui/GlassPanel";
@@ -13,6 +13,11 @@ import {
   recordPayment,
 } from "../../../services/feeService";
 import { formatCurrency } from "../../../utils/feeUtils";
+import {
+  feeConfirmationMessage,
+  whatsAppLink,
+} from "../../../utils/feeMessages";
+import { sendFeeMessageEmail } from "../../../services/emailService";
 
 /*
  * Add Fee = collect a fee payment from a student/parent
@@ -29,6 +34,8 @@ export default function AddFee() {
   const [remarks, setRemarks] = useState("");
   const [loadingStudent, setLoadingStudent] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [confirmation, setConfirmation] = useState(null);
+  const [emailing, setEmailing] = useState(false);
 
   useEffect(() => {
     async function load() {
@@ -105,7 +112,17 @@ export default function AddFee() {
       toast.success(
         `Payment of ${formatCurrency(value)} recorded. Receipt ${result.receiptNo || ""}`
       );
-      navigate(`/admin/fees/receipt/${anchor.id}`);
+      setConfirmation({
+        feeId: anchor.id,
+        studentName: student.name,
+        phone: student.phone || student.parentPhone,
+        email: student.email || student.parentEmail,
+        amount: value,
+        mode,
+        receiptNo: result.receiptNo,
+        month: anchor.month,
+        year: anchor.year,
+      });
     } catch (err) {
       console.error(err);
       toast.error(err.message || "Unable to record payment.");
@@ -124,6 +141,89 @@ export default function AddFee() {
           month first.
         </p>
       </GlassPanel>
+
+      {confirmation && (
+        <GlassPanel className="border border-emerald-200 bg-emerald-50">
+          <h2 className="flex items-center gap-2 text-xl font-bold text-emerald-800">
+            <CheckCircle2 /> Payment received — send confirmation
+          </h2>
+          <p className="mt-2 text-emerald-900">
+            {formatCurrency(confirmation.amount)} from{" "}
+            {confirmation.studentName} via {confirmation.mode}
+            {confirmation.receiptNo
+              ? ` · Receipt ${confirmation.receiptNo}`
+              : ""}
+          </p>
+          <div className="mt-4 flex flex-wrap gap-2">
+            {whatsAppLink(
+              confirmation.phone,
+              feeConfirmationMessage(confirmation)
+            ) && (
+              <a
+                href={whatsAppLink(
+                  confirmation.phone,
+                  feeConfirmationMessage(confirmation)
+                )}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 font-semibold text-white transition hover:bg-emerald-700"
+              >
+                <MessageCircle size={17} /> WhatsApp confirmation
+              </a>
+            )}
+            {confirmation.email && (
+              <button
+                type="button"
+                disabled={emailing}
+                onClick={async () => {
+                  try {
+                    setEmailing(true);
+                    await sendFeeMessageEmail({
+                      recipientEmail: confirmation.email,
+                      studentName: confirmation.studentName,
+                      message: feeConfirmationMessage(confirmation),
+                    });
+                    toast.success("Confirmation email sent.");
+                  } catch (err) {
+                    console.error(err);
+                    toast.error(
+                      "Email failed — check EmailJS configuration."
+                    );
+                  } finally {
+                    setEmailing(false);
+                  }
+                }}
+                className="inline-flex items-center gap-2 rounded-xl bg-blue-700 px-4 py-2.5 font-semibold text-white transition hover:bg-blue-800 disabled:opacity-60"
+              >
+                <Mail size={17} />
+                {emailing ? "Sending…" : "Email confirmation"}
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() =>
+                navigate(`/admin/fees/receipt/${confirmation.feeId}`)
+              }
+              className="inline-flex items-center gap-2 rounded-xl bg-slate-700 px-4 py-2.5 font-semibold text-white transition hover:bg-slate-800"
+            >
+              <Receipt size={17} /> View receipt
+            </button>
+            <button
+              type="button"
+              onClick={() => setConfirmation(null)}
+              className="rounded-xl bg-white px-4 py-2.5 font-semibold text-slate-700 transition hover:bg-slate-100"
+            >
+              Done
+            </button>
+          </div>
+          {!confirmation.phone && !confirmation.email && (
+            <p className="mt-3 text-sm text-emerald-800">
+              No phone or email saved for this student — add contact
+              details in Manage Students to send confirmations.
+            </p>
+          )}
+        </GlassPanel>
+      )}
 
       <GlassPanel>
         <h2 className="mb-4 text-xl font-bold">1. Select Student</h2>

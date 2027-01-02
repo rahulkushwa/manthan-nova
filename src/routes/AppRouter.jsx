@@ -70,6 +70,7 @@ const ManageFees = lazy(() => import("../pages/admin/fees/ManageFees"));
 const EditFee = lazy(() => import("../pages/admin/fees/EditFee"));
 const EditFeeStructure = lazy(() => import("../pages/admin/fees/EditFeeStructure"));
 const FeeHistory = lazy(() => import("../pages/admin/fees/FeeHistory"));
+const FeeReminders = lazy(() => import("../pages/admin/fees/Reminders"));
 const RecordPayment = lazy(() => import("../pages/admin/fees/RecordPayment"));
 const FeeReceipt = lazy(() => import("../pages/admin/fees/FeeReceipt"));
 
@@ -323,6 +324,11 @@ const router = createBrowserRouter(
         <Route
           path="fees/receipt/:id"
           element={<Suspense fallback={<PageFallback />}><FeeReceipt /></Suspense>}
+        />
+
+        <Route
+          path="fees/reminders"
+          element={<Suspense fallback={<PageFallback />}><FeeReminders /></Suspense>}
         />
 
         <Route

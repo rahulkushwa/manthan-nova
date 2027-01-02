@@ -16,6 +16,7 @@ import {
   CreditCard,
   Wallet,
   History,
+  ChevronDown,
 } from "lucide-react";
 
 import {
@@ -25,76 +26,97 @@ import {
 
 import {
   useEffect,
+  useState,
 } from "react";
 
 import { useAuth } from "../../context/AuthContext";
 
-const links = [
+const menu = [
 
   {
     title: "Dashboard",
     path: "/admin",
     icon: LayoutDashboard,
+    end: true,
   },
 
   {
-    title: "Upload Notes",
-    path: "/admin/upload-notes",
+    title: "Notes",
     icon: BookOpen,
+    children: [
+      {
+        title: "Upload Notes",
+        path: "/admin/upload-notes",
+        icon: BookOpen,
+      },
+      {
+        title: "Manage Notes",
+        path: "/admin/manage-notes",
+        icon: FileText,
+      },
+    ],
   },
 
   {
-    title: "Manage Notes",
-    path: "/admin/manage-notes",
-    icon: FileText,
-  },
-
-  {
-    title: "Upload Homework",
-    path: "/admin/upload-homework",
+    title: "Homework",
     icon: BookMarked,
+    children: [
+      {
+        title: "Upload Homework",
+        path: "/admin/upload-homework",
+        icon: BookMarked,
+      },
+      {
+        title: "Manage Homework",
+        path: "/admin/manage-homework",
+        icon: ClipboardCheck,
+      },
+    ],
   },
 
   {
-    title: "Manage Homework",
-    path: "/admin/manage-homework",
-    icon: ClipboardCheck,
-  },
-
-  {
-    title: "Add Student",
-    path: "/admin/add-student",
-    icon: UserPlus,
-  },
-
-  {
-    title: "Manage Students",
-    path: "/admin/manage-students",
+    title: "Students",
     icon: Users,
+    children: [
+      {
+        title: "Add Student",
+        path: "/admin/add-student",
+        icon: UserPlus,
+      },
+      {
+        title: "Manage Students",
+        path: "/admin/manage-students",
+        icon: Users,
+      },
+    ],
   },
 
   {
-    title: "Fees Dashboard",
-    path: "/admin/fees",
+    title: "Fees",
     icon: CreditCard,
-  },
-
-  {
-    title: "Add Fee",
-    path: "/admin/fees/add",
-    icon: UserPlus,
-  },
-
-  {
-    title: "Manage Fees",
-    path: "/admin/fees/manage",
-    icon: Wallet,
-  },
-
-  {
-    title: "Fee History",
-    path: "/admin/fees/history",
-    icon: History,
+    children: [
+      {
+        title: "Fees Dashboard",
+        path: "/admin/fees",
+        icon: CreditCard,
+        end: true,
+      },
+      {
+        title: "Add Fee",
+        path: "/admin/fees/add",
+        icon: UserPlus,
+      },
+      {
+        title: "Manage Fees",
+        path: "/admin/fees/manage",
+        icon: Wallet,
+      },
+      {
+        title: "Fee History",
+        path: "/admin/fees/history",
+        icon: History,
+      },
+    ],
   },
 
   {
@@ -133,6 +155,21 @@ export default function AdminSidebar({
 
   const location =
     useLocation();
+
+  // The group containing the current page is open by default;
+  // tapping a group overrides that until the page changes.
+  const activeGroupTitle = menu.find((item) =>
+    item.children?.some((child) =>
+      location.pathname.startsWith(child.path)
+    )
+  )?.title ?? null;
+
+  const [manualGroup, setManualGroup] = useState(null);
+
+  const openGroup =
+    manualGroup?.pathname === location.pathname
+      ? manualGroup.title
+      : activeGroupTitle;
 
   useEffect(() => {
 
@@ -244,57 +281,182 @@ export default function AdminSidebar({
         {/* Navigation */}
 
         <nav className="hide-scrollbar flex-1 space-y-2 overflow-y-auto px-4 py-5">
-                    {links.map((item) => {
+
+          {menu.map((item) => {
 
             const Icon = item.icon;
 
+            // Single link (Dashboard, Announcements, ...)
+            if (!item.children) {
+
+              return (
+
+                <NavLink
+                  key={item.title}
+                  to={item.path}
+                  end={item.end}
+                  state={{
+                    from: location.pathname,
+                  }}
+                  className={({ isActive }) =>
+                    `group flex min-h-[56px] items-center gap-4 rounded-2xl px-5 py-4 font-medium transition-all duration-200 ${
+                      isActive
+                        ? "bg-blue-600 text-white shadow-lg"
+                        : "text-slate-400 hover:bg-slate-800 hover:text-white"
+                    }`
+                  }
+                >
+
+                  {({ isActive }) => (
+
+                    <>
+
+                      <Icon
+                        size={22}
+                        className={`transition-transform duration-200 ${
+                          isActive
+                            ? "scale-110"
+                            : "group-hover:scale-110"
+                        }`}
+                      />
+
+                      <span className="flex-1">
+
+                        {item.title}
+
+                      </span>
+
+                      {isActive && (
+
+                        <div className="h-2 w-2 rounded-full bg-white" />
+
+                      )}
+
+                    </>
+
+                  )}
+
+                </NavLink>
+
+              );
+
+            }
+
+            // Group with sub-options (Notes, Homework, Students, Fees)
+            const isOpen = openGroup === item.title;
+
+            const hasActiveChild = item.children.some(
+              (child) =>
+                location.pathname === child.path ||
+                location.pathname.startsWith(`${child.path}/`)
+            );
+
             return (
 
-              <NavLink
-                key={item.title}
-                to={item.path}
-                state={{
-                  from: location.pathname,
-                }}
-                className={({ isActive }) =>
-                  `group flex min-h-[56px] items-center gap-4 rounded-2xl px-5 py-4 font-medium transition-all duration-200 ${
-                    isActive
-                      ? "bg-blue-600 text-white shadow-lg"
+              <div key={item.title}>
+
+                <button
+                  type="button"
+                  onClick={() =>
+                    setManualGroup({
+                      title: isOpen ? null : item.title,
+                      pathname: location.pathname,
+                    })
+                  }
+                  aria-expanded={isOpen}
+                  className={`group flex min-h-[56px] w-full items-center gap-4 rounded-2xl px-5 py-4 font-medium transition-all duration-200 ${
+                    hasActiveChild && !isOpen
+                      ? "bg-blue-600/20 text-white"
                       : "text-slate-400 hover:bg-slate-800 hover:text-white"
-                  }`
-                }
-              >
+                  }`}
+                >
 
-                {({ isActive }) => (
+                  <Icon
+                    size={22}
+                    className="transition-transform duration-200 group-hover:scale-110"
+                  />
 
-                  <>
+                  <span className="flex-1 text-left">
 
-                    <Icon
-                      size={22}
-                      className={`transition-transform duration-200 ${
-                        isActive
-                          ? "scale-110"
-                          : "group-hover:scale-110"
-                      }`}
-                    />
+                    {item.title}
 
-                    <span className="flex-1">
+                  </span>
 
-                      {item.title}
+                  <ChevronDown
+                    size={18}
+                    className={`transition-transform duration-200 ${
+                      isOpen ? "rotate-180" : ""
+                    }`}
+                  />
 
-                    </span>
+                </button>
 
-                    {isActive && (
+                {isOpen && (
 
-                      <div className="h-2 w-2 rounded-full bg-white" />
+                  <div className="ml-6 mt-1 space-y-1 border-l border-white/10 pl-3">
 
-                    )}
+                    {item.children.map((child) => {
 
-                  </>
+                      const ChildIcon = child.icon;
+
+                      return (
+
+                        <NavLink
+                          key={child.title}
+                          to={child.path}
+                          end={child.end}
+                          state={{
+                            from: location.pathname,
+                          }}
+                          className={({ isActive }) =>
+                            `group flex min-h-[48px] items-center gap-3 rounded-xl px-4 py-3 text-[15px] font-medium transition-all duration-200 ${
+                              isActive
+                                ? "bg-blue-600 text-white shadow-lg"
+                                : "text-slate-400 hover:bg-slate-800 hover:text-white"
+                            }`
+                          }
+                        >
+
+                          {({ isActive }) => (
+
+                            <>
+
+                              <ChildIcon
+                                size={19}
+                                className={`transition-transform duration-200 ${
+                                  isActive
+                                    ? "scale-110"
+                                    : "group-hover:scale-110"
+                                }`}
+                              />
+
+                              <span className="flex-1">
+
+                                {child.title}
+
+                              </span>
+
+                              {isActive && (
+
+                                <div className="h-2 w-2 rounded-full bg-white" />
+
+                              )}
+
+                            </>
+
+                          )}
+
+                        </NavLink>
+
+                      );
+
+                    })}
+
+                  </div>
 
                 )}
 
-              </NavLink>
+              </div>
 
             );
 

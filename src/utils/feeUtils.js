@@ -134,3 +134,67 @@ export function sortFees(fees = []) {
     );
   });
 }
+
+/*
+=========================================
+Payment ledger entries
+
+New payments are stored as entries on
+each monthly fee record. Older records
+only have paidAmount/paymentDate, so
+they are surfaced as one legacy entry.
+=========================================
+*/
+
+export function getPaymentEntries(fees = []) {
+  const entries = [];
+
+  for (const fee of fees) {
+    if (Array.isArray(fee.payments) && fee.payments.length) {
+      for (const payment of fee.payments) {
+        entries.push({
+          ...payment,
+          feeId: fee.id,
+          studentId: fee.studentId,
+          studentName: fee.studentName,
+          class: fee.class,
+          month: fee.month,
+          year: fee.year,
+          date: payment.date ? new Date(payment.date) : null,
+        });
+      }
+    } else if (Number(fee.paidAmount) > 0) {
+      const date = fee.paymentDate?.toDate
+        ? fee.paymentDate.toDate()
+        : fee.paymentDate
+          ? new Date(fee.paymentDate)
+          : null;
+      entries.push({
+        amount: Number(fee.paidAmount),
+        mode: fee.paymentMode || "--",
+        receiptNo: fee.receiptNo || "",
+        remarks: fee.remarks || "",
+        feeId: fee.id,
+        studentId: fee.studentId,
+        studentName: fee.studentName,
+        class: fee.class,
+        month: fee.month,
+        year: fee.year,
+        date,
+      });
+    }
+  }
+
+  return entries.sort(
+    (a, b) => (b.date?.getTime() || 0) - (a.date?.getTime() || 0)
+  );
+}
+
+/* A fee is overdue after the 10th of its month. */
+export function isFeeOverdue(fee, now = new Date()) {
+  if (Number(fee.dueAmount) <= 0) return false;
+  const monthIndex = MONTHS.indexOf(fee.month);
+  if (monthIndex === -1) return false;
+  const dueDate = new Date(Number(fee.year), monthIndex, 10);
+  return now > dueDate;
+}

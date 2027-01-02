@@ -1,5 +1,6 @@
 import {
   addDoc,
+  arrayUnion,
   collection,
   deleteDoc,
   doc,
@@ -87,6 +88,20 @@ function compareMonthYear(
   );
 
   return dateA - dateB;
+}
+
+function generateReceiptNo() {
+  const now = new Date();
+  const stamp = [
+    now.getFullYear(),
+    String(now.getMonth() + 1).padStart(2, "0"),
+    String(now.getDate()).padStart(2, "0"),
+  ].join("");
+  const suffix = Math.random()
+    .toString(36)
+    .slice(2, 6)
+    .toUpperCase();
+  return `MN-${stamp}-${suffix}`;
 }
 
 /*
@@ -1203,6 +1218,8 @@ export async function recordPayment(
         0
       );
 
+    const receiptNo = generateReceiptNo();
+
     await updateDoc(
       doc(
         db,
@@ -1213,6 +1230,16 @@ export async function recordPayment(
         paidAmount,
 
         dueAmount,
+
+        receiptNo,
+
+        payments: arrayUnion({
+          amount: paymentAmount,
+          mode: payment.paymentMode || "Cash",
+          receiptNo,
+          date: new Date().toISOString(),
+          remarks: payment.remarks || "",
+        }),
 
         status:
           getStatus(
@@ -1237,6 +1264,8 @@ export async function recordPayment(
     );
 
     return {
+      receiptNo,
+
       paymentAmount,
 
       allocatedAmount:
@@ -1431,6 +1460,8 @@ export async function recordPayment(
   =========================================
   */
 
+  const receiptNo = generateReceiptNo();
+
   let remainingPayment =
     paymentAmount;
 
@@ -1511,6 +1542,16 @@ export async function recordPayment(
         paymentDate:
           serverTimestamp(),
 
+        receiptNo,
+
+        payments: arrayUnion({
+          amount: amountForFee,
+          mode: payment.paymentMode || "Cash",
+          receiptNo,
+          date: new Date().toISOString(),
+          remarks: payment.remarks || "",
+        }),
+
         remarks:
           payment.remarks?.trim()
             ? payment.remarks
@@ -1556,6 +1597,7 @@ export async function recordPayment(
   }
 
   return {
+    receiptNo,
     paymentAmount,
 
     allocatedAmount:
@@ -1690,4 +1732,39 @@ export async function getFeesByClass(
       ...item.data(),
     })
   );
+}
+
+/*
+=========================================
+Ensure Fees For Every Active Student
+
+Creates any missing monthly fee records
+from each student's start month through
+the current month, so dues are always
+up to date without manual entry.
+=========================================
+*/
+
+export async function ensureAllFeesThroughCurrentMonth() {
+  const structures = await getFeeStructures();
+  const now = new Date();
+  const targetMonth = MONTHS_LIST[now.getMonth()];
+  const targetYear = now.getFullYear();
+
+  for (const structure of structures) {
+    if (structure.active === false) continue;
+
+    await ensureFeesThroughMonth({
+      structureId: structure.id,
+      studentId: structure.studentId,
+      studentName: structure.studentName,
+      class: structure.class,
+      board: structure.board,
+      startMonth: structure.startMonth,
+      startYear: structure.startYear,
+      targetMonth,
+      targetYear,
+      monthlyFee: structure.monthlyFee,
+    });
+  }
 }

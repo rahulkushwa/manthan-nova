@@ -31,6 +31,7 @@ import Dashboard from "../pages/student/Dashboard";
 import StudentNotes from "../pages/student/Notes";
 import StudentHomework from "../pages/student/Homework";
 import StudentAnnouncements from "../pages/student/Announcements";
+import StudentAttendance from "../pages/student/Attendance";
 import Profile from "../pages/student/Profile";
 
 import StudentFees from "../pages/student/fees/Fees";
@@ -53,6 +54,9 @@ import ManageStudents from "../pages/admin/ManageStudents";
 import EditStudent from "../pages/admin/EditStudent";
 
 import Announcements from "../pages/admin/Announcements";
+import Teachers from "../pages/admin/Teachers";
+import Attendance from "../pages/admin/Attendance";
+import Settings from "../pages/admin/Settings";
 
 // ================= FEES =================
 
@@ -143,6 +147,11 @@ const router = createBrowserRouter(
         <Route
           path="announcements"
           element={<StudentAnnouncements />}
+        />
+
+        <Route
+          path="attendance"
+          element={<StudentAttendance />}
         />
 
         <Route
@@ -239,6 +248,24 @@ const router = createBrowserRouter(
         <Route
           path="announcements"
           element={<Announcements />}
+        />
+
+
+        {/* ================= TEACHERS / ATTENDANCE / SETTINGS ================= */}
+
+        <Route
+          path="teachers"
+          element={<Teachers />}
+        />
+
+        <Route
+          path="attendance"
+          element={<Attendance />}
+        />
+
+        <Route
+          path="settings"
+          element={<Settings />}
         />
 
 

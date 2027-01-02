@@ -1,10 +1,12 @@
 import { FaWhatsapp } from "react-icons/fa";
-import { siteConfig } from "../../data/siteConfig";
+import useSiteSettings from "../../hooks/useSiteSettings";
 
 export default function WhatsAppButton() {
+  const settings = useSiteSettings();
+
   return (
     <a
-      href={`https://wa.me/${siteConfig.whatsapp}`}
+      href={`https://wa.me/${settings.whatsapp}`}
       aria-label="Chat with Manthan Nova on WhatsApp"
       target="_blank"
       rel="noopener noreferrer"

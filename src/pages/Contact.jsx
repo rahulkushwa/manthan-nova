@@ -11,48 +11,52 @@ import { FaInstagram } from "react-icons/fa";
 
 import PageHero from "../components/shared/PageHero";
 import Container from "../components/ui/Container";
-import { siteConfig } from "../data/siteConfig";
+import useSiteSettings from "../hooks/useSiteSettings";
 
-const contactOptions = [
+function buildContactOptions(settings) {
+  return [
   {
     icon: Phone,
     title: "Call Us",
-    value: `+91 ${siteConfig.phone}`,
+    value: `+91 ${settings.phone}`,
     description: "Talk to us about admissions, batches and demo classes.",
-    href: `tel:+91${siteConfig.phone}`,
+    href: `tel:+91${settings.phone}`,
     action: "Call now",
   },
   {
     icon: MessageCircle,
     title: "WhatsApp",
-    value: `+91 ${siteConfig.phone}`,
+    value: `+91 ${settings.phone}`,
     description: "Send us a message and we will reply as soon as we can.",
-    href: `https://wa.me/${siteConfig.whatsapp}`,
+    href: `https://wa.me/${settings.whatsapp}`,
     action: "Chat on WhatsApp",
     external: true,
   },
   {
     icon: Mail,
     title: "Email",
-    value: siteConfig.email,
+    value: settings.email,
     description: "Write to us for any admission or course enquiry.",
-    href: `mailto:${siteConfig.email}`,
+    href: `mailto:${settings.email}`,
     action: "Send an email",
   },
   {
     icon: MapPin,
     title: "Visit Us",
-    value: siteConfig.location,
+    value: settings.location,
     description: "Drop in to see the centre and meet the teacher.",
     href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-      `Manthan Nova, ${siteConfig.location}`
+      `Manthan Nova, ${settings.location}`
     )}`,
     action: "Get directions",
     external: true,
   },
 ];
+}
 
 export default function Contact() {
+  const settings = useSiteSettings();
+  const contactOptions = buildContactOptions(settings);
   const [form, setForm] = useState({
     name: "",
     phone: "",
@@ -83,7 +87,7 @@ export default function Contact() {
     }
 
     window.open(
-      `https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent(
+      `https://wa.me/${settings.whatsapp}?text=${encodeURIComponent(
         lines.join("\n")
       )}`,
       "_blank",
@@ -144,10 +148,10 @@ export default function Contact() {
             <div className="rounded-[32px] bg-[#08152E] p-8 text-white lg:p-10">
               <h2 className="text-3xl font-bold">Admissions Are Open</h2>
               <p className="mt-4 leading-8 text-blue-100">
-                Manthan Nova offers focused {siteConfig.subjects.join(", ")}{" "}
-                coaching for {siteConfig.classes} across{" "}
-                {siteConfig.boards.join(", ")}, with small batches of{" "}
-                {siteConfig.batchSize.toLowerCase()} and a free demo class
+                Manthan Nova offers focused {settings.subjects.join(", ")}{" "}
+                coaching for {settings.classes} across{" "}
+                {settings.boards.join(", ")}, with small batches of{" "}
+                {settings.batchSize.toLowerCase()} and a free demo class
                 before you decide.
               </p>
 
@@ -160,7 +164,7 @@ export default function Contact() {
               </Link>
 
               <a
-                href={siteConfig.instagram}
+                href={settings.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-8 flex items-center gap-3 font-semibold text-blue-100 transition hover:text-white"

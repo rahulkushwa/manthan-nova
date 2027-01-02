@@ -20,6 +20,7 @@ import {
 import { getStudents } from "../../../services/studentService";
 import {
   formatCurrency,
+  sortMonthLabels,
   getPaymentEntries,
   isFeeOverdue,
 } from "../../../utils/feeUtils";
@@ -245,7 +246,7 @@ export default function FeesDashboard() {
               {stats.defaulters.map((defaulter) => {
                 const phone = phoneByStudent.get(defaulter.studentId);
                 const message = encodeURIComponent(
-                  `Namaste, this is Manthan Nova. Fee of ${formatCurrency(defaulter.due)} is pending for ${defaulter.studentName} (${defaulter.months.join(", ")}). Please submit at your earliest convenience. Thank you!`
+                  `Namaste, this is Manthan Nova. Fee of ${formatCurrency(defaulter.due)} is pending for ${defaulter.studentName} (${sortMonthLabels(defaulter.months).join(", ")}). Please submit at your earliest convenience. Thank you!`
                 );
                 return (
                   <div
@@ -265,7 +266,7 @@ export default function FeesDashboard() {
                         )}
                       </p>
                       <p className="text-sm text-slate-500">
-                        {defaulter.months.join(", ")}
+                        {sortMonthLabels(defaulter.months).join(", ")}
                       </p>
                     </div>
                     <p className="text-lg font-bold text-red-600">

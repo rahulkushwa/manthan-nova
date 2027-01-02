@@ -9,7 +9,7 @@ import {
 } from "../../../services/feeService";
 import { getStudents } from "../../../services/studentService";
 import { sendFeeMessageEmail } from "../../../services/emailService";
-import { formatCurrency } from "../../../utils/feeUtils";
+import { formatCurrency, sortMonthLabels } from "../../../utils/feeUtils";
 import {
   feeReminderMessage,
   whatsAppLink,
@@ -185,7 +185,7 @@ export default function Reminders() {
                       </span>
                     </p>
                     <p className="text-sm text-slate-500">
-                      {entry.months.join(", ")}
+                      {sortMonthLabels(entry.months).join(", ")}
                       {!entry.phone && " · no phone number"}
                       {!entry.email && " · no email"}
                     </p>

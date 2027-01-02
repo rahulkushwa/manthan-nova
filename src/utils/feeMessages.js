@@ -1,4 +1,4 @@
-import { formatCurrency } from "./feeUtils";
+import { formatCurrency, sortMonthLabels } from "./feeUtils";
 
 export function whatsAppLink(phone, message) {
   const digits = String(phone || "").replace(/\D/g, "").slice(-10);
@@ -10,7 +10,7 @@ export function feeReminderMessage({ studentName, due, months }) {
   return (
     `Namaste, this is Manthan Nova. This is a gentle reminder that ` +
     `the fee of ${formatCurrency(due)} for ${studentName} is pending ` +
-    `(${months.join(", ")}). Please submit it at your earliest ` +
+    `(${sortMonthLabels(months).join(", ")}). Please submit it at your earliest ` +
     `convenience. If you have already paid, please ignore this message. ` +
     `Thank you!`
   );

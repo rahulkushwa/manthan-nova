@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 import {
   FileText,
@@ -59,13 +60,13 @@ export default function ManageHomework() {
         )
       );
 
-      alert("Homework deleted successfully.");
+      toast.success("Homework deleted successfully.");
 
     } catch (error) {
 
       console.error(error);
 
-      alert("Failed to delete homework.");
+      toast.error("Failed to delete homework.");
 
     }
   }

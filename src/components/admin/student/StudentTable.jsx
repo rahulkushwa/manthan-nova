@@ -87,6 +87,8 @@ export default function StudentTable({
 
               <button
                 onClick={() => onView(student)}
+                title="View student"
+                aria-label="View student"
                 className="rounded-xl bg-blue-100 p-3 text-blue-700 transition hover:bg-blue-600 hover:text-white"
               >
 
@@ -96,6 +98,8 @@ export default function StudentTable({
 
               <button
                 onClick={() => onEdit(student.id)}
+                title="Edit student"
+                aria-label="Edit student"
                 className="rounded-xl bg-amber-100 p-3 text-amber-700 transition hover:bg-amber-500 hover:text-white"
               >
 
@@ -105,6 +109,8 @@ export default function StudentTable({
 
               <button
                 onClick={() => onDelete(student.id)}
+                title="Delete student"
+                aria-label="Delete student"
                 className="rounded-xl bg-red-100 p-3 text-red-700 transition hover:bg-red-600 hover:text-white"
               >
 
@@ -180,6 +186,8 @@ export default function StudentTable({
 
             <button
               onClick={() => onView(student)}
+                title="View student"
+                aria-label="View student"
               className="rounded-xl bg-blue-100 p-3 text-blue-700 transition hover:bg-blue-600 hover:text-white"
             >
 
@@ -189,6 +197,8 @@ export default function StudentTable({
 
             <button
               onClick={() => onEdit(student.id)}
+                title="Edit student"
+                aria-label="Edit student"
               className="rounded-xl bg-amber-100 p-3 text-amber-700 transition hover:bg-amber-500 hover:text-white"
             >
 
@@ -198,6 +208,8 @@ export default function StudentTable({
 
             <button
               onClick={() => onDelete(student.id)}
+                title="Delete student"
+                aria-label="Delete student"
               className="rounded-xl bg-red-100 p-3 text-red-700 transition hover:bg-red-600 hover:text-white"
             >
 

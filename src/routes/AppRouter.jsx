@@ -57,6 +57,7 @@ const ManageStudents = lazy(() => import("../pages/admin/ManageStudents"));
 const EditStudent = lazy(() => import("../pages/admin/EditStudent"));
 
 const Announcements = lazy(() => import("../pages/admin/Announcements"));
+const Enquiries = lazy(() => import("../pages/admin/Enquiries"));
 const Teachers = lazy(() => import("../pages/admin/Teachers"));
 const Attendance = lazy(() => import("../pages/admin/Attendance"));
 const Settings = lazy(() => import("../pages/admin/Settings"));
@@ -259,6 +260,11 @@ const router = createBrowserRouter(
         <Route
           path="announcements"
           element={<Suspense fallback={<PageFallback />}><Announcements /></Suspense>}
+        />
+
+        <Route
+          path="enquiries"
+          element={<Suspense fallback={<PageFallback />}><Enquiries /></Suspense>}
         />
 
 

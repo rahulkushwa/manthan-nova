@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import toast from "react-hot-toast";
 import { useNavigate, useParams } from "react-router-dom";
 
 import {
@@ -27,7 +28,7 @@ export default function EditHomework() {
         await getHomeworkById(id);
 
       if (!homework) {
-        alert("Homework not found.");
+        toast.error("Homework not found.");
 
         navigate("/admin/manage-homework");
 
@@ -68,9 +69,7 @@ export default function EditHomework() {
         formData
       );
 
-      alert(
-        "Homework updated successfully."
-      );
+      toast.success("Homework updated successfully.");
 
       navigate(
         "/admin/manage-homework"
@@ -80,7 +79,7 @@ export default function EditHomework() {
 
       console.error(error);
 
-      alert(
+      toast.error(
         "Failed to update homework."
       );
 

@@ -17,6 +17,7 @@ import {
   Wallet,
   History,
   ChevronDown,
+  Inbox,
 } from "lucide-react";
 
 import {
@@ -117,6 +118,12 @@ const menu = [
         icon: History,
       },
     ],
+  },
+
+  {
+    title: "Admission Enquiries",
+    path: "/admin/enquiries",
+    icon: Inbox,
   },
 
   {

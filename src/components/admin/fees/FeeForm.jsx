@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import toast from "react-hot-toast";
 
 import GlassPanel from "../../ui/GlassPanel";
 import GlassInput from "../../ui/GlassInput";
@@ -173,7 +174,7 @@ export default function FeeForm({
 
   async function handleCreateStructure() {
     if (!student) {
-      alert("Select a student.");
+      toast.error("Select a student.");
       return;
     }
 
@@ -181,21 +182,21 @@ export default function FeeForm({
       !monthlyFee ||
       Number(monthlyFee) <= 0
     ) {
-      alert(
+      toast.error(
         "Enter a valid monthly fee."
       );
       return;
     }
 
     if (!startMonth) {
-      alert(
+      toast.error(
         "Select starting month."
       );
       return;
     }
 
     if (!startYear) {
-      alert(
+      toast.error(
         "Select starting year."
       );
       return;
@@ -226,7 +227,7 @@ export default function FeeForm({
           Number(startYear),
       });
 
-      alert(
+      toast.error(
         `Monthly fee structure created successfully for ${student.name}.`
       );
 
@@ -244,7 +245,7 @@ export default function FeeForm({
         err
       );
 
-      alert(
+      toast.error(
         err.message ||
           "Unable to create fee structure."
       );
@@ -263,12 +264,12 @@ export default function FeeForm({
     e.preventDefault();
 
     if (!student) {
-      alert("Select a student.");
+      toast.error("Select a student.");
       return;
     }
 
     if (!form.totalAmount) {
-      alert(
+      toast.error(
         "Enter total fee amount."
       );
       return;
@@ -278,7 +279,7 @@ export default function FeeForm({
       Number(form.paidAmount) >
       Number(form.totalAmount)
     ) {
-      alert(
+      toast.error(
         "Paid amount cannot exceed total amount."
       );
 
@@ -328,14 +329,12 @@ export default function FeeForm({
         payload
       );
 
-      alert(
-        "Fee updated successfully."
-      );
+      toast.success("Fee updated successfully.");
 
     } catch (err) {
       console.error(err);
 
-      alert(
+      toast.error(
         "Unable to update fee."
       );
 

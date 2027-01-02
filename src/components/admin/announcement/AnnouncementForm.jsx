@@ -1,4 +1,5 @@
 import { useState } from "react";
+import toast from "react-hot-toast";
 import { Megaphone, Pin, Send } from "lucide-react";
 
 import GlassCard from "../../ui/GlassCard";
@@ -30,11 +31,11 @@ export default function AnnouncementForm({
     e.preventDefault();
 
     if (!form.title.trim()) {
-      return alert("Announcement title is required.");
+      return toast.error("Announcement title is required.");
     }
 
     if (!form.message.trim()) {
-      return alert("Announcement message is required.");
+      return toast.error("Announcement message is required.");
     }
 
     await onSubmit(form);

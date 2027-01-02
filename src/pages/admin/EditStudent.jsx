@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import toast from "react-hot-toast";
 import { useNavigate, useParams } from "react-router-dom";
 
 import StudentForm from "../../components/admin/student/StudentForm";
@@ -21,7 +22,7 @@ export default function EditStudent() {
         const data = await getStudent(id);
 
         if (!data) {
-          alert("Student not found.");
+          toast.error("Student not found.");
           navigate("/admin/manage-students");
           return;
         }
@@ -29,7 +30,7 @@ export default function EditStudent() {
         setStudent(data);
       } catch (error) {
         console.error(error);
-        alert("Failed to load student.");
+        toast.error("Failed to load student.");
       } finally {
         setLoading(false);
       }
@@ -42,12 +43,12 @@ export default function EditStudent() {
     try {
       await updateStudent(id, formData);
 
-      alert("Student updated successfully.");
+      toast.success("Student updated successfully.");
 
       navigate("/admin/manage-students");
     } catch (error) {
       console.error(error);
-      alert("Failed to update student.");
+      toast.error("Failed to update student.");
     }
   }
 

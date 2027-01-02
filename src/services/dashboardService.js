@@ -5,6 +5,7 @@ import {
   orderBy,
   limit,
   getDocs,
+  where,
 } from "firebase/firestore";
 
 import { db } from "../firebase/firestore";
@@ -19,11 +20,25 @@ export async function getDashboardStats() {
     studentsCount,
     teachersCount,
     announcementsCount,
+    activeCount,
+    inactiveCount,
   ] = await Promise.all([
     getCountFromServer(collection(db, "notes")),
     getCountFromServer(collection(db, "students")),
     getCountFromServer(collection(db, "teachers")),
     getCountFromServer(collection(db, "announcements")),
+    getCountFromServer(
+      query(
+        collection(db, "students"),
+        where("status", "==", "active")
+      )
+    ),
+    getCountFromServer(
+      query(
+        collection(db, "students"),
+        where("status", "==", "inactive")
+      )
+    ),
   ]);
 
   const notesSnapshot = await getDocs(
@@ -57,15 +72,9 @@ export async function getDashboardStats() {
     announcements:
       announcementsCount.data().count,
 
-    activeStudents: students.filter(
-      (student) =>
-        student.status === "active"
-    ).length,
+    activeStudents: activeCount.data().count,
 
-    inactiveStudents: students.filter(
-      (student) =>
-        student.status === "inactive"
-    ).length,
+    inactiveStudents: inactiveCount.data().count,
 
     recentNotes: notesSnapshot.docs.map((doc) => ({
       id: doc.id,

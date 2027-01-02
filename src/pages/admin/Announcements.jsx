@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import toast from "react-hot-toast";
 import { Megaphone } from "lucide-react";
 
 import GlassPanel from "../../components/ui/GlassPanel";
@@ -31,12 +32,12 @@ export default function Announcements() {
 
       await createAnnouncement(data);
 
-      alert("Announcement Published");
+      toast.success("Announcement Published");
 
     } catch (error) {
       console.error(error);
 
-      alert("Failed to publish announcement.");
+      toast.error("Failed to publish announcement.");
 
     } finally {
       setLoading(false);
@@ -49,14 +50,14 @@ export default function Announcements() {
 
       await updateAnnouncement(selected.id, data);
 
-      alert("Announcement Updated");
+      toast.success("Announcement Updated");
 
       setSelected(null);
 
     } catch (error) {
       console.error(error);
 
-      alert("Failed to update announcement.");
+      toast.error("Failed to update announcement.");
 
     } finally {
       setLoading(false);
@@ -76,7 +77,7 @@ export default function Announcements() {
     } catch (error) {
       console.error(error);
 
-      alert("Unable to delete announcement.");
+      toast.error("Unable to delete announcement.");
     }
   }
 
@@ -87,7 +88,7 @@ export default function Announcements() {
 
       <GlassPanel className="overflow-hidden bg-gradient-to-r from-blue-700 via-indigo-700 to-slate-900 text-white">
 
-        <div className="flex items-center gap-5">
+        <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
 
           <div className="rounded-3xl bg-white/20 p-5">
 
@@ -97,7 +98,7 @@ export default function Announcements() {
 
           <div>
 
-            <h1 className="text-4xl font-black">
+            <h1 className="break-words text-3xl font-black sm:text-4xl">
 
               Announcements
 

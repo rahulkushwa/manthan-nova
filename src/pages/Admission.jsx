@@ -34,12 +34,12 @@ export default function Admission() {
     e.preventDefault();
 
     if (!formData.studentName.trim()) {
-      alert("Please enter student name.");
+      toast.error("Please enter student name.");
       return;
     }
 
     if (!formData.phone.trim()) {
-      alert("Please enter parent phone number.");
+      toast.error("Please enter parent phone number.");
       return;
     }
 

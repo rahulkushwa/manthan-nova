@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import toast from "react-hot-toast";
 import { useNavigate, useParams } from "react-router-dom";
 
 import GlassPanel from "../../../components/ui/GlassPanel";
@@ -22,7 +23,7 @@ export default function EditFee() {
         const data = await getFee(id);
 
         if (!data) {
-          alert("Fee record not found.");
+          toast.error("Fee record not found.");
 
           navigate("/admin/fees/manage");
 
@@ -33,7 +34,7 @@ export default function EditFee() {
       } catch (err) {
         console.error(err);
 
-        alert("Unable to load fee.");
+        toast.error("Unable to load fee.");
       } finally {
         setLoading(false);
       }

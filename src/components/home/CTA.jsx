@@ -32,7 +32,7 @@ export default function CTA() {
           viewport={{
             once: true,
           }}
-          className="relative overflow-hidden rounded-[40px] border border-white/15 bg-white/10 px-8 py-16 text-center shadow-[0_25px_80px_rgba(0,0,0,.35)] backdrop-blur-2xl lg:px-20"
+          className="relative overflow-hidden rounded-[40px] border border-white/15 bg-white/10 px-8 py-10 sm:py-16 text-center shadow-[0_25px_80px_rgba(0,0,0,.35)] backdrop-blur-2xl lg:px-20"
         >
 
           <span className="rounded-full bg-amber-400 px-5 py-2 text-sm font-semibold text-slate-900">

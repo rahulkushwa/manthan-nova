@@ -14,7 +14,7 @@ export default function LoginCard({ children }) {
       transition={{
         duration: .6,
       }}
-      className="rounded-[34px] border border-white/15 bg-white/10 p-10 shadow-[0_25px_80px_rgba(0,0,0,.35)] backdrop-blur-2xl"
+      className="rounded-[34px] border border-white/15 bg-white/10 p-6 sm:p-10 shadow-[0_25px_80px_rgba(0,0,0,.35)] backdrop-blur-2xl"
     >
       {children}
     </motion.div>

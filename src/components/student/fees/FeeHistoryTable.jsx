@@ -153,7 +153,7 @@ export default function FeeHistoryTable({
         </table>
 
         {fees.length === 0 && (
-          <div className="p-10 text-center text-slate-500">
+          <div className="p-6 sm:p-10 text-center text-slate-500">
             No fee records found.
           </div>
         )}
@@ -163,7 +163,7 @@ export default function FeeHistoryTable({
 
       <div className="space-y-4 p-4 lg:hidden">
         {fees.length === 0 && (
-          <div className="rounded-2xl bg-slate-100 p-8 text-center text-slate-500">
+          <div className="rounded-2xl bg-slate-100 p-5 sm:p-8 text-center text-slate-500">
             No fee records found.
           </div>
         )}

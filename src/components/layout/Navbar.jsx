@@ -59,8 +59,8 @@ export default function Navbar() {
           }}
           className={`rounded-2xl border transition-all duration-500 ${
             darkNavbar
-              ? "border-white/30 bg-white/75 shadow-2xl backdrop-blur-2xl"
-              : "border-white/15 bg-white/10 backdrop-blur-xl"
+              ? "border-white/40 bg-white/95 shadow-2xl backdrop-blur-2xl"
+              : "border-white/20 bg-slate-900/85 backdrop-blur-xl"
           }`}
         >
           <div className="flex h-20 items-center justify-between px-7">

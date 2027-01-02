@@ -51,7 +51,7 @@ export default function AnnouncementForm({
   }
 
   return (
-    <GlassCard className="p-8">
+    <GlassCard className="p-5 sm:p-8">
 
       <div className="mb-8 flex items-center gap-4">
 

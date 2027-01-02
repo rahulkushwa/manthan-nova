@@ -64,7 +64,7 @@ export default function QuickActions({
   }
 
   return (
-    <div className="sticky top-24 rounded-[32px] bg-white p-8 shadow-xl">
+    <div className="sticky top-24 rounded-[32px] bg-white p-5 sm:p-8 shadow-xl">
 
       <div className="mb-8 flex items-center justify-between">
 

@@ -82,7 +82,7 @@ export default function Announcements() {
   }
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-6 sm:space-y-10">
 
       {/* Hero */}
 
@@ -136,7 +136,7 @@ export default function Announcements() {
 
         {announcements.length === 0 ? (
 
-          <GlassPanel className="py-20 text-center">
+          <GlassPanel className="py-12 sm:py-20 text-center">
 
             <Megaphone
               size={60}

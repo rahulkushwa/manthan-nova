@@ -21,7 +21,7 @@ export default function DeleteStudentModal({
 
       <div className="fixed inset-0 z-50 flex items-center justify-center p-6">
 
-        <div className="w-full max-w-md rounded-3xl bg-white p-8 shadow-2xl">
+        <div className="w-full max-w-md rounded-3xl bg-white p-5 sm:p-8 shadow-2xl">
 
           <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-red-100">
 

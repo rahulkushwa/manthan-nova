@@ -56,7 +56,7 @@ export default function Testimonials() {
               whileHover={{
                 y: -10,
               }}
-              className="group relative overflow-hidden rounded-[30px] border border-slate-200 bg-white p-8 shadow-[0_15px_50px_rgba(15,23,42,.08)] transition-all duration-500 hover:shadow-[0_25px_60px_rgba(15,23,42,.15)]"
+              className="group relative overflow-hidden rounded-[30px] border border-slate-200 bg-white p-5 sm:p-8 shadow-[0_15px_50px_rgba(15,23,42,.08)] transition-all duration-500 hover:shadow-[0_25px_60px_rgba(15,23,42,.15)]"
             >
 
               <Quote

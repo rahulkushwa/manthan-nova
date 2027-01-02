@@ -266,7 +266,7 @@ export default function RecordPayment() {
   if (loading) {
     return (
       <GlassPanel>
-        <div className="py-20 text-center text-slate-500">
+        <div className="py-12 sm:py-20 text-center text-slate-500">
           Loading fee details...
         </div>
       </GlassPanel>

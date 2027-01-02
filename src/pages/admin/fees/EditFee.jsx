@@ -47,7 +47,7 @@ export default function EditFee() {
     return (
       <GlassPanel>
 
-        <div className="py-20 text-center text-slate-500">
+        <div className="py-12 sm:py-20 text-center text-slate-500">
 
           Loading fee details...
 

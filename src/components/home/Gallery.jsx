@@ -13,7 +13,7 @@ const images = [
 
 export default function Gallery() {
   return (
-    <section className="bg-white py-24">
+    <section className="bg-white py-14 sm:py-24">
       <Container>
 
         <Reveal>
@@ -23,7 +23,7 @@ export default function Gallery() {
               Gallery
             </span>
 
-            <h2 className="mt-6 text-5xl font-bold text-slate-900">
+            <h2 className="mt-6 text-4xl sm:text-5xl font-bold text-slate-900">
               Classroom Moments
             </h2>
 

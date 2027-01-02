@@ -40,7 +40,7 @@ export default function Timeline() {
             Our Journey
           </span>
 
-          <h2 className="mt-6 text-5xl font-extrabold text-slate-900">
+          <h2 className="mt-6 text-4xl sm:text-5xl font-extrabold text-slate-900">
             Every Great Journey Starts
             With One Step
           </h2>
@@ -88,7 +88,7 @@ export default function Timeline() {
 
                 <div className="w-full lg:w-1/2 lg:px-12">
 
-                  <div className="rounded-[28px] border border-slate-200 bg-white p-8 shadow-[0_15px_45px_rgba(15,23,42,.08)]">
+                  <div className="rounded-[28px] border border-slate-200 bg-white p-5 sm:p-8 shadow-[0_15px_45px_rgba(15,23,42,.08)]">
 
                     <span className="text-sm font-bold uppercase tracking-wider text-blue-700">
                       {item.year}

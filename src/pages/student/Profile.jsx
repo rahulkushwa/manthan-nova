@@ -33,7 +33,7 @@ export default function Profile() {
 
   if (!profile) {
     return (
-      <div className="rounded-[32px] bg-white p-10 text-center shadow-xl">
+      <div className="rounded-[32px] bg-white p-6 sm:p-10 text-center shadow-xl">
 
         <h2 className="text-3xl font-black">
           Profile Not Found

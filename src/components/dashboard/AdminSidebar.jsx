@@ -287,7 +287,7 @@ export default function AdminSidebar({
 
         {/* Navigation */}
 
-        <nav className="hide-scrollbar flex-1 space-y-2 overflow-y-auto px-4 py-5">
+        <nav className="hide-scrollbar flex-1 space-y-2 overflow-y-auto px-4 py-5 pb-24">
 
           {menu.map((item) => {
 

@@ -91,7 +91,7 @@ export default function Admission() {
               Admissions Open
             </span>
 
-            <h1 className="mt-6 text-5xl font-bold text-slate-900">
+            <h1 className="mt-6 text-4xl sm:text-5xl font-bold text-slate-900">
               Book Your Free Demo Class
             </h1>
 

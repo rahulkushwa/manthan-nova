@@ -90,7 +90,7 @@ export default function StudentForm({
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-3xl bg-white p-8 shadow-lg"
+      className="rounded-3xl bg-white p-5 sm:p-8 shadow-lg"
     >
 
 {/* ================= Student Information ================= */}

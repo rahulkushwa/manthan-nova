@@ -109,7 +109,7 @@ export default function Courses() {
         subtitle={`Focused ${siteConfig.subjects.join(", ")} coaching for ${siteConfig.boards.join(", ")} students — concept-based teaching, small batches and regular testing.`}
       />
 
-      <section className="bg-white py-24">
+      <section className="bg-white py-14 sm:py-24">
         <Container>
           <SectionTitle
             badge="Focused Subjects"
@@ -127,7 +127,7 @@ export default function Courses() {
                   className="overflow-hidden rounded-3xl border border-slate-200 bg-white transition duration-500 hover:-translate-y-2 hover:shadow-2xl"
                 >
                   <div className={`h-2 bg-gradient-to-r ${subject.color}`} />
-                  <div className="p-8">
+                  <div className="p-5 sm:p-8">
                     <div
                       className={`flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-r ${subject.color}`}
                     >
@@ -160,7 +160,7 @@ export default function Courses() {
         </Container>
       </section>
 
-      <section className="bg-slate-50 py-24">
+      <section className="bg-slate-50 py-14 sm:py-24">
         <Container>
           <SectionTitle
             badge="Programmes"
@@ -205,7 +205,7 @@ export default function Courses() {
               return (
                 <div
                   key={item.title}
-                  className="rounded-3xl border border-slate-200 bg-white p-8 text-center"
+                  className="rounded-3xl border border-slate-200 bg-white p-5 sm:p-8 text-center"
                 >
                   <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-100 text-blue-700">
                     <Icon className="h-7 w-7" />

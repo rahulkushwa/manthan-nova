@@ -156,7 +156,7 @@ export default function Teachers() {
   }
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-6 sm:space-y-10">
       <GlassPanel className="overflow-hidden bg-gradient-to-r from-blue-700 via-indigo-700 to-slate-900 text-white">
         <div className="flex items-center gap-5">
           <div className="rounded-3xl bg-white/20 p-5">
@@ -172,7 +172,7 @@ export default function Teachers() {
         </div>
       </GlassPanel>
 
-      <div className="grid gap-6 sm:grid-cols-3">
+      <div className="grid grid-cols-2 gap-6 sm:grid-cols-3">
         <GlassPanel className="text-center">
           <Users className="mx-auto text-blue-700" size={32} />
           <p className="mt-3 text-4xl font-black text-slate-900">
@@ -203,7 +203,7 @@ export default function Teachers() {
 
         <form
           onSubmit={handleSubmit}
-          className="mt-6 grid gap-5 md:grid-cols-2 xl:grid-cols-3"
+          className="mt-6 grid grid-cols-2 gap-5 sm:grid-cols-2 xl:grid-cols-3"
         >
           <div>
             <label htmlFor="teacher-name" className="mb-2 block font-medium text-slate-700">
@@ -361,15 +361,15 @@ export default function Teachers() {
         </div>
 
         {loading ? (
-          <p className="py-16 text-center font-semibold text-slate-500">
+          <p className="py-10 sm:py-16 text-center font-semibold text-slate-500">
             Loading teachers...
           </p>
         ) : loadError ? (
-          <p className="py-16 text-center font-semibold text-red-600">
+          <p className="py-10 sm:py-16 text-center font-semibold text-red-600">
             {loadError}
           </p>
         ) : filtered.length === 0 ? (
-          <div className="py-16 text-center">
+          <div className="py-10 sm:py-16 text-center">
             <UserCog size={56} className="mx-auto text-slate-300" />
             <h3 className="mt-6 text-2xl font-bold text-slate-900">
               {teachers.length === 0
@@ -383,7 +383,7 @@ export default function Teachers() {
             </p>
           </div>
         ) : (
-          <div className="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+          <div className="mt-8 grid grid-cols-2 gap-6 sm:grid-cols-2 xl:grid-cols-3">
             {filtered.map((teacher) => (
               <article
                 key={teacher.id}

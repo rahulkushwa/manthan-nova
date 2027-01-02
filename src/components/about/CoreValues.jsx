@@ -50,7 +50,7 @@ export default function CoreValues() {
             Core Values
           </span>
 
-          <h2 className="mt-6 text-5xl font-extrabold text-slate-900">
+          <h2 className="mt-6 text-4xl sm:text-5xl font-extrabold text-slate-900">
             What Defines Manthan Nova
           </h2>
 
@@ -88,7 +88,7 @@ export default function CoreValues() {
                 whileHover={{
                   y: -8,
                 }}
-                className="group rounded-[30px] border border-slate-200 bg-white p-8 shadow-[0_15px_45px_rgba(15,23,42,.08)] transition-all duration-500 hover:shadow-[0_25px_60px_rgba(15,23,42,.15)]"
+                className="group rounded-[30px] border border-slate-200 bg-white p-5 sm:p-8 shadow-[0_15px_45px_rgba(15,23,42,.08)] transition-all duration-500 hover:shadow-[0_25px_60px_rgba(15,23,42,.15)]"
               >
 
                 <div

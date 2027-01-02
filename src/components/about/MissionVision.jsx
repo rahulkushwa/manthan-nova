@@ -16,7 +16,7 @@ export default function MissionVision() {
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="rounded-[32px] bg-white p-10 shadow-[0_15px_50px_rgba(15,23,42,.08)]"
+            className="rounded-[32px] bg-white p-6 sm:p-10 shadow-[0_15px_50px_rgba(15,23,42,.08)]"
           >
 
             <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-100">
@@ -46,7 +46,7 @@ export default function MissionVision() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.15 }}
-            className="rounded-[32px] bg-white p-10 shadow-[0_15px_50px_rgba(15,23,42,.08)]"
+            className="rounded-[32px] bg-white p-6 sm:p-10 shadow-[0_15px_50px_rgba(15,23,42,.08)]"
           >
 
             <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-amber-100">

@@ -49,7 +49,7 @@ export default function Testimonials() {
 
       <TestimonialsSection />
 
-      <section className="bg-white py-24">
+      <section className="bg-white py-14 sm:py-24">
         <Container>
           <SectionTitle
             badge="Why Parents Choose Us"
@@ -64,7 +64,7 @@ export default function Testimonials() {
               return (
                 <article
                   key={reason.title}
-                  className="rounded-3xl border border-slate-200 bg-slate-50 p-8 transition duration-500 hover:-translate-y-2 hover:bg-white hover:shadow-2xl"
+                  className="rounded-3xl border border-slate-200 bg-slate-50 p-5 sm:p-8 transition duration-500 hover:-translate-y-2 hover:bg-white hover:shadow-2xl"
                 >
                   <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-100 text-blue-700">
                     <Icon className="h-7 w-7" />

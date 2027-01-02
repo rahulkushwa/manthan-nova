@@ -53,7 +53,7 @@ export default function Announcements() {
               Student Portal
             </p>
 
-            <h1 className="mt-4 text-5xl font-black">
+            <h1 className="mt-4 text-4xl sm:text-5xl font-black">
               Announcements
             </h1>
 
@@ -100,7 +100,7 @@ export default function Announcements() {
 
         ) : announcements.length === 0 ? (
 
-          <GlassCard className="py-16 text-center">
+          <GlassCard className="py-10 sm:py-16 text-center">
 
             <Bell
               size={60}

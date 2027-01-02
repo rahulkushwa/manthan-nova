@@ -34,7 +34,7 @@ const courses = [
 
 export default function Courses() {
   return (
-    <section className="bg-white py-24">
+    <section className="bg-white py-14 sm:py-24">
       <Container>
 
         <Reveal>
@@ -44,7 +44,7 @@ export default function Courses() {
               Our Subjects
             </span>
 
-            <h2 className="mt-6 text-5xl font-bold text-slate-900">
+            <h2 className="mt-6 text-4xl sm:text-5xl font-bold text-slate-900">
               Learn From The Best
             </h2>
 
@@ -75,7 +75,7 @@ export default function Courses() {
                     className={`h-2 bg-gradient-to-r ${course.color}`}
                   />
 
-                  <div className="p-8">
+                  <div className="p-5 sm:p-8">
 
                     <div
                       className={`flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-r ${course.color}`}

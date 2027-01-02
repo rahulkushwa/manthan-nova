@@ -24,7 +24,7 @@ export default function FeeTable({
   if (loading) {
     return (
       <GlassPanel>
-        <div className="py-20 text-center text-slate-500">
+        <div className="py-12 sm:py-20 text-center text-slate-500">
           Loading fee records...
         </div>
       </GlassPanel>
@@ -34,7 +34,7 @@ export default function FeeTable({
   if (!fees.length) {
     return (
       <GlassPanel>
-        <div className="py-20 text-center text-slate-500">
+        <div className="py-12 sm:py-20 text-center text-slate-500">
           {isStructure
             ? "No active monthly fee found for this class."
             : "No fee records found."}

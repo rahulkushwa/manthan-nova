@@ -1,7 +1,6 @@
 import {
   collection,
   onSnapshot,
-  orderBy,
   query,
 } from "firebase/firestore";
 
@@ -22,11 +21,7 @@ export function subscribeStudentAnnouncements(
   studentClass,
   callback
 ) {
-  const q = query(
-    collection(db, "announcements"),
-    orderBy("pinned", "desc"),
-    orderBy("createdAt", "desc")
-  );
+  const q = query(collection(db, "announcements"));
 
   return onSnapshot(q, (snapshot) => {
     const announcements = snapshot.docs
@@ -48,6 +43,13 @@ export function subscribeStudentAnnouncements(
             String(studentClass).trim()
         );
       });
+
+    announcements.sort(
+      (a, b) =>
+        (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) ||
+        (b.createdAt?.toMillis?.() || 0) -
+          (a.createdAt?.toMillis?.() || 0)
+    );
 
     callback(announcements);
   });

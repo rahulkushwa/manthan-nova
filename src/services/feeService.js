@@ -1627,22 +1627,21 @@ export async function getStudentFees(
       "studentId",
       "==",
       studentId
-    ),
-    orderBy(
-      "year",
-      "desc"
     )
   );
 
   const snapshot =
     await getDocs(q);
 
-  return snapshot.docs.map(
-    (item) => ({
+  return snapshot.docs
+    .map((item) => ({
       id: item.id,
       ...item.data(),
-    })
-  );
+    }))
+    .sort(
+      (a, b) =>
+        b.year * 12 + b.month - (a.year * 12 + a.month)
+    );
 }
 
 

@@ -116,7 +116,7 @@ export default function FeeHistoryTable({
                 </td>
 
                 <td className="px-6 py-5 text-red-600 font-semibold">
-                  ₹{fee.dueAmount}
+                  ₹{fee.dueAmount ?? Math.max(0, (fee.totalAmount || 0) - (fee.paidAmount || 0))}
                 </td>
 
                 <td className="px-6 py-5">
@@ -210,7 +210,7 @@ export default function FeeHistoryTable({
                 </p>
 
                 <p className="font-bold text-red-600">
-                  ₹{fee.dueAmount}
+                  ₹{fee.dueAmount ?? Math.max(0, (fee.totalAmount || 0) - (fee.paidAmount || 0))}
                 </p>
               </div>
 

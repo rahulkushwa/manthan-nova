@@ -75,16 +75,19 @@ export async function getRecentAttendance(maxRecords = 300) {
  * A single student's attendance history, newest first.
  */
 export async function getStudentAttendance(studentId, maxRecords = 120) {
+  // No orderBy here: where+orderBy needs a composite Firestore index
+  // that may not exist, which made student attendance fail to load.
   const q = query(
     attendanceRef,
-    where("studentId", "==", studentId),
-    orderBy("date", "desc"),
-    limit(maxRecords)
+    where("studentId", "==", studentId)
   );
   const snapshot = await getDocs(q);
 
-  return snapshot.docs.map((attendanceDoc) => ({
-    id: attendanceDoc.id,
-    ...attendanceDoc.data(),
-  }));
+  return snapshot.docs
+    .map((attendanceDoc) => ({
+      id: attendanceDoc.id,
+      ...attendanceDoc.data(),
+    }))
+    .sort((a, b) => String(b.date).localeCompare(String(a.date)))
+    .slice(0, maxRecords);
 }

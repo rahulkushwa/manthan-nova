@@ -1,7 +1,6 @@
 import {
   collection,
   getDocs,
-  orderBy,
   query,
   where,
   doc,
@@ -17,16 +16,14 @@ import { db } from "../firebase/firestore";
 
 export async function getAllNotes() {
   const q = query(
-    collection(db, "notes"),
-    orderBy("uploadedAt", "desc")
+    collection(db, "notes")
   );
 
   const snapshot = await getDocs(q);
 
-  return snapshot.docs.map((doc) => ({
-    id: doc.id,
-    ...doc.data(),
-  }));
+  return snapshot.docs
+    .map((doc) => ({ id: doc.id, ...doc.data() }))
+    .sort((a, b) => (b.uploadedAt?.toMillis?.() || 0) - (a.uploadedAt?.toMillis?.() || 0));
 }
 
 /* ================================
@@ -40,16 +37,14 @@ export async function getNotes(studentClass) {
       "class",
       "==",
       String(studentClass)
-    ),
-    orderBy("uploadedAt", "desc")
+    )
   );
 
   const snapshot = await getDocs(q);
 
-  return snapshot.docs.map((doc) => ({
-    id: doc.id,
-    ...doc.data(),
-  }));
+  return snapshot.docs
+    .map((doc) => ({ id: doc.id, ...doc.data() }))
+    .sort((a, b) => (b.uploadedAt?.toMillis?.() || 0) - (a.uploadedAt?.toMillis?.() || 0));
 }
 
 /* ================================

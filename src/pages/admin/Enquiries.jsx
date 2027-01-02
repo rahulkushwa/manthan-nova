@@ -108,7 +108,7 @@ export default function Enquiries() {
               key={item}
               type="button"
               onClick={() => setFilter(item)}
-              className={`rounded-full px-5 py-2.5 font-semibold transition ${
+              className={`rounded-full px-1 py-2 text-xs font-semibold sm:px-5 sm:py-2.5 sm:text-base transition ${
                 filter === item
                   ? "bg-blue-600 text-white shadow"
                   : "bg-slate-100 text-slate-600 hover:bg-slate-200"
@@ -178,20 +178,20 @@ export default function Enquiries() {
                     </div>
                   </div>
 
-                  <div className="mt-4 grid grid-cols-4 gap-2 sm:flex sm:flex-wrap">
+                  <div className="mt-4 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
                     {phoneDigits && (
                       <>
                         <a
                           href={`https://wa.me/91${phoneDigits}?text=${message}`}
                           target="_blank"
                           rel="noreferrer"
-                          className="flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2 font-semibold text-white transition hover:bg-emerald-700"
+                          className="flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-3 py-2 text-sm font-semibold sm:px-4 sm:text-base text-white transition hover:bg-emerald-700"
                         >
                           <MessageCircle size={17} /> WhatsApp
                         </a>
                         <a
                           href={`tel:+91${phoneDigits}`}
-                          className="flex items-center gap-2 rounded-xl bg-slate-700 px-4 py-2 font-semibold text-white transition hover:bg-slate-800"
+                          className="flex items-center justify-center gap-2 rounded-xl bg-slate-700 px-3 py-2 text-sm font-semibold sm:px-4 sm:text-base text-white transition hover:bg-slate-800"
                         >
                           <Phone size={17} /> Call
                         </a>
@@ -201,7 +201,7 @@ export default function Enquiries() {
                       <button
                         type="button"
                         onClick={() => setStatus(item, "Contacted")}
-                        className="rounded-xl bg-blue-600 px-4 py-2 font-semibold text-white transition hover:bg-blue-700"
+                        className="rounded-xl bg-blue-600 px-3 py-2 text-sm font-semibold sm:px-4 sm:text-base text-white transition hover:bg-blue-700"
                       >
                         Mark Contacted
                       </button>
@@ -210,7 +210,7 @@ export default function Enquiries() {
                       <button
                         type="button"
                         onClick={() => setStatus(item, "Admitted")}
-                        className="flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2 font-semibold text-white transition hover:bg-indigo-700"
+                        className="flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-3 py-2 text-sm font-semibold sm:px-4 sm:text-base text-white transition hover:bg-indigo-700"
                       >
                         <CheckCircle2 size={17} /> Mark Admitted
                       </button>

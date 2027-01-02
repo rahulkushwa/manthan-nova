@@ -402,14 +402,14 @@ export default function Attendance() {
           </p>
         ) : (
           <div className="mt-6 overflow-x-auto">
-            <table className="w-full min-w-[440px] text-left text-sm sm:text-base">
+            <table className="w-full text-left text-xs sm:text-base">
               <thead>
                 <tr className="border-b border-slate-200 text-sm uppercase tracking-wide text-slate-500">
-                  <th className="py-3 pr-4">Date</th>
-                  <th className="py-3 pr-4">Present</th>
-                  <th className="py-3 pr-4">Absent</th>
-                  <th className="py-3 pr-4">Late</th>
-                  <th className="py-3">Attendance</th>
+                  <th className="py-3 pr-2 sm:pr-4">Date</th>
+                  <th className="py-3 pr-2 sm:pr-4">Present</th>
+                  <th className="py-3 pr-2 sm:pr-4">Absent</th>
+                  <th className="py-3 pr-2 sm:pr-4">Late</th>
+                  <th className="py-3">%</th>
                 </tr>
               </thead>
               <tbody>
@@ -425,12 +425,12 @@ export default function Attendance() {
                       key={day.date}
                       className="border-b border-slate-100 font-semibold text-slate-700"
                     >
-                      <td className="py-3 pr-4">{formatDate(day.date)}</td>
-                      <td className="py-3 pr-4 text-emerald-600">
+                      <td className="py-3 pr-2 sm:pr-4">{formatDate(day.date)}</td>
+                      <td className="py-3 pr-2 text-emerald-600 sm:pr-4">
                         {day.present}
                       </td>
-                      <td className="py-3 pr-4 text-red-600">{day.absent}</td>
-                      <td className="py-3 pr-4 text-amber-600">{day.late}</td>
+                      <td className="py-3 pr-2 text-red-600 sm:pr-4">{day.absent}</td>
+                      <td className="py-3 pr-2 text-amber-600 sm:pr-4">{day.late}</td>
                       <td className="py-3">{percentage}%</td>
                     </tr>
                   );

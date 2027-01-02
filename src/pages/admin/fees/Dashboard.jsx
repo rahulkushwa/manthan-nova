@@ -180,7 +180,7 @@ export default function FeesDashboard() {
 
       <div>
         <h2 className="mb-6 text-3xl font-bold">Quick Actions</h2>
-        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3">
           {quickActions.map((item) => {
             const Icon = item.icon;
             return (
@@ -209,7 +209,7 @@ export default function FeesDashboard() {
 
       <div>
         <h2 className="mb-6 text-3xl font-bold">Statistics</h2>
-        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:gap-6 xl:grid-cols-4">
           {cards.map((item) => (
             <GlassPanel key={item.title} className="p-6">
               <div className="flex items-center justify-between">

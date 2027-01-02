@@ -16,6 +16,7 @@ import {
   CreditCard,
   Wallet,
   History,
+  BellRing,
   ChevronDown,
   Inbox,
 } from "lucide-react";
@@ -111,6 +112,11 @@ const menu = [
         title: "Manage Fees",
         path: "/admin/fees/manage",
         icon: Wallet,
+      },
+      {
+        title: "Send Reminders",
+        path: "/admin/fees/reminders",
+        icon: BellRing,
       },
       {
         title: "Fee History",

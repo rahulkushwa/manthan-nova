@@ -1618,6 +1618,22 @@ Student Fees
 =========================================
 */
 
+
+const MONTH_INDEX = {
+  january: 1, february: 2, march: 3, april: 4, may: 5, june: 6,
+  july: 7, august: 8, september: 9, october: 10, november: 11,
+  december: 12,
+};
+
+// Fee months may be stored as names ("January") or numbers.
+function feeMonthValue(fee) {
+  const month =
+    typeof fee.month === "number"
+      ? fee.month
+      : MONTH_INDEX[String(fee.month).toLowerCase()] || 0;
+  return Number(fee.year || 0) * 12 + month;
+}
+
 export async function getStudentFees(
   studentId
 ) {
@@ -1638,10 +1654,7 @@ export async function getStudentFees(
       id: item.id,
       ...item.data(),
     }))
-    .sort(
-      (a, b) =>
-        b.year * 12 + b.month - (a.year * 12 + a.month)
-    );
+    .sort((a, b) => feeMonthValue(b) - feeMonthValue(a));
 }
 
 

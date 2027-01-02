@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { Search, CalendarDays, Receipt } from "lucide-react";
+import { Search, CalendarDays, Receipt, Trash2 } from "lucide-react";
 import toast from "react-hot-toast";
 
 import GlassPanel from "../../../components/ui/GlassPanel";
 import {
+  deleteFee,
   ensureAllFeesThroughCurrentMonth,
   getFees,
 } from "../../../services/feeService";
@@ -40,6 +41,21 @@ export default function FeeHistory() {
     }
     load();
   }, []);
+
+  async function handleDelete(entry) {
+    const ok = window.confirm(
+      `Delete this fee record?\n\n${entry.studentName} · ${entry.month} ${entry.year} · ${formatCurrency(entry.amount)}\n\nThis removes the whole monthly fee record and cannot be undone.`
+    );
+    if (!ok) return;
+    try {
+      await deleteFee(entry.feeId);
+      setFees((prev) => prev.filter((fee) => fee.id !== entry.feeId));
+      toast.success("Fee record deleted.");
+    } catch (err) {
+      console.error(err);
+      toast.error("Unable to delete this record.");
+    }
+  }
 
   const entries = useMemo(() => {
     const now = new Date();
@@ -170,6 +186,15 @@ export default function FeeHistory() {
                 >
                   <Receipt size={18} />
                 </Link>
+                <button
+                  type="button"
+                  title="Delete this fee record"
+                  aria-label="Delete this fee record"
+                  onClick={() => handleDelete(entry)}
+                  className="rounded-xl bg-red-50 p-2 text-red-600 transition hover:bg-red-100"
+                >
+                  <Trash2 size={18} />
+                </button>
               </div>
             ))}
           </div>

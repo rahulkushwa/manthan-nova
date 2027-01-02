@@ -198,3 +198,18 @@ export function isFeeOverdue(fee, now = new Date()) {
   const dueDate = new Date(Number(fee.year), monthIndex, 10);
   return now > dueDate;
 }
+
+const MONTH_ORDER = {
+  january: 1, february: 2, march: 3, april: 4, may: 5, june: 6,
+  july: 7, august: 8, september: 9, october: 10, november: 11,
+  december: 12,
+};
+
+export function sortMonthLabels(labels) {
+  const value = (label) => {
+    const [month, year] = String(label).split(" ");
+    return Number(year || 0) * 12 +
+      (MONTH_ORDER[String(month).toLowerCase()] || Number(month) || 0);
+  };
+  return [...new Set(labels)].sort((a, b) => value(a) - value(b));
+}
